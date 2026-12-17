@@ -1,0 +1,4 @@
+/* Tăng độ tương phản và co giãn nhãn chữ SVG khi bật chế độ Chữ lớn */
+body.large-text .hazard-svg svg text {
+  font-size: 12px;
+}

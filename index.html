@@ -4,2098 +4,544 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Cẩm Nang Sương Muối &amp; Hạn Hán — Cà Phê Arabica Mường Ảng</title>
-  <meta name="description" content="Cẩm nang tra cứu nhanh trên điện thoại: phòng chống sương muối, rét hại, hạn hán, gió Lào, mưa đá, rửa trôi đất dốc và phục hồi vườn cà phê Arabica Mường Ảng." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-parchment: #FBF6F0;
-      --bg-crema: #F3E9DC;
-      --bg-card: #FFFFFF;
-      --coffee-espresso: #2B170E;
-      --coffee-roast: #5A3522;
-      --coffee-cherry: #9B2322;
-      --coffee-cherry-hover: #7A1918;
-      --coffee-leaf: #2A5330;
-      --coffee-leaf-soft: #EAF3EB;
-      --coffee-honey: #B97723;
-      --coffee-honey-soft: #FDF2DF;
-      --text-main: #2A1E17;
-      --text-muted: #5A493E;
-      --border-coffee: #E5D6C3;
-      --shadow-sm: 0 2px 10px rgba(43, 23, 14, 0.06);
-      --shadow-md: 0 12px 28px rgba(43, 23, 14, 0.10);
-      --shadow-lg: 0 18px 40px rgba(43, 23, 14, 0.14);
-      --radius-md: 16px;
-      --radius-lg: 22px;
-      --font-scale: 1;
-      --svg-label-scale: 1;
-      --transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-
-      --frost-bg: #F0F7FC;
-      --frost-border: #B8DCF0;
-      --frost-accent: #0B4F75;
-      --frost-pill: #DCF0FA;
-
-      --drought-bg: #FFF8EE;
-      --drought-border: #F2CF99;
-      --drought-accent: #9A4106;
-      --drought-pill: #FDECCF;
-
-      --hail-bg: #F4F3FC;
-      --hail-border: #C9C5EA;
-      --hail-accent: #3B318F;
-      --hail-pill: #E6E4F8;
-
-      --erosion-bg: #EFF7F5;
-      --erosion-border: #B0D4CC;
-      --erosion-accent: #11524B;
-      --erosion-pill: #D8EFEA;
-
-      --pest-bg: #FDF2F0;
-      --pest-border: #ECC1B9;
-      --pest-accent: #8F2220;
-      --pest-pill: #FAE0DC;
+      --bg: #FAF6F0;
+      --card: #FFFFFF;
+      --ink: #27160E;
+      --muted: #5A473C;
+      --line: #E3D4C0;
+      --leaf: #255231;
+      --leaf-bg: #EBF4ED;
+      --cherry: #962221;
+      --frost: #0C4E73;
+      --frost-bg: #EEF7FC;
+      --drought: #944006;
+      --drought-bg: #FFF7EB;
+      --low: #1F6B3B;
+      --low-bg: #E7F6EC;
+      --mid: #9A5B08;
+      --mid-bg: #FEF3DC;
+      --high: #A61C1C;
+      --high-bg: #FDEAEA;
+      --scale: 1;
+      --r: 16px;
     }
 
-    body.large-text {
-      --font-scale: 1.18;
-      --svg-label-scale: 1.12;
-    }
+    body.large-text { --scale: 1.18; }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: rgba(155, 35, 34, 0.14);
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: rgba(150, 34, 33, 0.14); }
 
-    html {
-      scroll-behavior: smooth;
-      font-size: calc(16px * var(--font-scale));
-      scroll-padding-top: 82px;
-    }
+    html { scroll-behavior: smooth; font-size: calc(16px * var(--scale)); scroll-padding-top: 72px; }
 
     body {
-      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: var(--bg-parchment);
-      color: var(--text-main);
-      line-height: 1.65;
-      overflow-x: hidden;
-      padding-bottom: env(safe-area-inset-bottom);
-    }
-
-    svg text {
       font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+      padding-bottom: calc(24px + env(safe-area-inset-bottom));
     }
 
-    .svg-lg {
-      font-size: calc(12px * var(--svg-label-scale));
-    }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
 
-    .svg-md {
-      font-size: calc(11px * var(--svg-label-scale));
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 16px;
-    }
-
-    /* Header */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(251, 246, 240, 0.96);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border-coffee);
+      position: sticky; top: 0; z-index: 90;
+      background: rgba(250, 246, 240, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
       padding-top: env(safe-area-inset-top);
-      transition: var(--transition);
     }
 
-    header.scrolled {
-      box-shadow: var(--shadow-sm);
-    }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 62px; gap: 8px; }
 
-    .nav-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 68px;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 0.94rem; line-height: 1.2; }
+    .brand small { display: block; font-size: 0.72rem; font-weight: 600; color: var(--cherry); }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--coffee-espresso);
-      font-weight: 800;
-      font-size: 0.98rem;
-      line-height: 1.2;
-      min-height: 44px;
-    }
+    .nav-right { display: flex; align-items: center; gap: 6px; }
 
-    .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(145deg, var(--coffee-espresso), var(--coffee-roast));
-      color: #FDE9D4;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      border: 1px solid rgba(185, 119, 35, 0.45);
-    }
-
-    .brand small {
-      display: block;
-      font-weight: 600;
-      font-size: 0.75rem;
-      color: var(--coffee-cherry);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      text-decoration: none;
-      color: var(--coffee-espresso);
-      font-weight: 700;
-      font-size: 0.92rem;
-      padding: 8px 2px;
-      display: inline-flex;
-      align-items: center;
+    .btn-sm, .chip, .tab, .loc-btn {
       min-height: 40px;
-      position: relative;
-    }
-
-    .nav-links a::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 2px;
-      width: 0;
-      height: 2.5px;
-      background: var(--coffee-cherry);
-      border-radius: 2px;
-      transition: width 0.22s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--coffee-cherry);
-    }
-
-    .nav-links a:hover::after {
-      width: 100%;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .btn-font-toggle {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 42px;
       padding: 8px 12px;
-      border-radius: 11px;
-      border: 1.5px solid var(--border-coffee);
-      background: var(--bg-card);
-      color: var(--coffee-espresso);
+      border-radius: 10px;
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
       font-family: inherit;
-      font-weight: 700;
       font-size: 0.84rem;
-      cursor: pointer;
-      transition: var(--transition);
-      white-space: nowrap;
-    }
-
-    .btn-font-toggle:hover,
-    .btn-font-toggle[aria-pressed="true"] {
-      background: var(--coffee-leaf-soft);
-      border-color: var(--coffee-leaf);
-      color: var(--coffee-leaf);
-    }
-
-    .menu-toggle {
-      display: none;
-      min-width: 42px;
-      min-height: 42px;
-      align-items: center;
-      justify-content: center;
-      background: var(--bg-card);
-      border: 1.5px solid var(--border-coffee);
-      border-radius: 11px;
-      cursor: pointer;
-      color: var(--coffee-espresso);
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 48px;
-      padding: 12px 20px;
-      border-radius: 13px;
-      font-family: inherit;
       font-weight: 700;
-      font-size: 0.96rem;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      transition: var(--transition);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--coffee-cherry), #B42E2D);
-      color: #fff;
-      box-shadow: 0 8px 18px rgba(155, 35, 34, 0.25);
-    }
-
-    .btn-primary:hover {
-      background: linear-gradient(135deg, var(--coffee-cherry-hover), var(--coffee-cherry));
-      transform: translateY(-1px);
-    }
-
-    .btn-secondary {
-      background: var(--bg-card);
-      color: var(--coffee-espresso);
-      border: 2px solid var(--coffee-roast);
-    }
-
-    .btn-secondary:hover {
-      background: var(--bg-crema);
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 32px 0 52px;
-      background:
-        radial-gradient(circle at 86% 14%, rgba(155, 35, 34, 0.08), transparent 40%),
-        radial-gradient(circle at 12% 85%, rgba(42, 83, 48, 0.10), transparent 42%),
-        linear-gradient(180deg, #FBF6F0 0%, #F1E5D6 100%);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap: 32px;
-      align-items: center;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 13px;
-      background: var(--coffee-leaf-soft);
-      color: var(--coffee-leaf);
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.82rem;
-      margin-bottom: 12px;
-      border: 1px solid rgba(42, 83, 48, 0.25);
-    }
-
-    .hero h1 {
-      font-size: clamp(1.65rem, 3.5vw, 2.65rem);
-      font-weight: 800;
-      line-height: 1.22;
-      color: var(--coffee-espresso);
-      margin-bottom: 12px;
-      letter-spacing: -0.02em;
-    }
-
-    .hero h1 span.accent-cherry { color: var(--coffee-cherry); }
-    .hero h1 span.accent-leaf { color: var(--coffee-leaf); }
-
-    .hero p.lead {
-      font-size: 1rem;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-      max-width: 600px;
-    }
-
-    .hero-cta-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border-coffee);
-    }
-
-    .stat-item {
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid var(--border-coffee);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-
-    .stat-item strong {
-      display: block;
-      font-size: 1.15rem;
-      color: var(--coffee-espresso);
-      font-weight: 800;
-    }
-
-    .stat-item span {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      line-height: 1.35;
-      display: block;
-    }
-
-    /* Hero Right Card */
-    .hero-card {
-      background: var(--bg-card);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      box-shadow: var(--shadow-lg);
-      border: 1px solid var(--border-coffee);
-    }
-
-    .hero-artwork {
-      background: linear-gradient(135deg, #2B170E 0%, #4E2C1B 60%, #2A5330 100%);
-      padding: 12px 16px 10px;
-      color: #fff;
-    }
-
-    .hero-artwork-caption {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: 0.78rem;
-      color: #FDE7C8;
-      margin-top: 6px;
-      font-weight: 600;
-    }
-
-    .hero-card-body {
-      padding: 16px;
-    }
-
-    .hero-card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .season-pill {
-      background: var(--coffee-honey-soft);
-      color: #8A4F0A;
-      border: 1px solid rgba(185, 119, 35, 0.35);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .quick-alert-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-
-    .quick-alert-item {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      padding: 11px 12px;
-      min-height: 60px;
-      border-radius: 12px;
-      border: 1.5px solid transparent;
-      transition: var(--transition);
-      cursor: pointer;
-    }
-
-    .quick-alert-item[data-tone="suong-muoi"] {
-      background: var(--frost-bg);
-      border-color: var(--frost-border);
-    }
-
-    .quick-alert-item[data-tone="han-han"] {
-      background: var(--drought-bg);
-      border-color: var(--drought-border);
-    }
-
-    .quick-alert-item[data-tone="mua-da"] {
-      background: var(--hail-bg);
-      border-color: var(--hail-border);
-    }
-
-    .quick-alert-item:active {
-      transform: scale(0.99);
-    }
-
-    .alert-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      font-size: 1.2rem;
-    }
-
-    .quick-alert-item h4 {
-      font-size: 0.92rem;
-      color: var(--coffee-espresso);
-      margin-bottom: 2px;
-    }
-
-    .quick-alert-item p {
-      font-size: 0.81rem;
-      color: var(--text-muted);
-      line-height: 1.35;
-    }
-
-    /* Sections */
-    section {
-      padding: 54px 0;
-    }
-
-    .section-header {
-      text-align: center;
-      max-width: 740px;
-      margin: 0 auto 30px;
-    }
-
-    .section-tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--coffee-cherry);
-      background: #FAE7E5;
-      padding: 5px 13px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-      border: 1px solid rgba(155, 35, 34, 0.2);
-    }
-
-    .section-header h2 {
-      font-size: clamp(1.45rem, 2.9vw, 2.1rem);
-      color: var(--coffee-espresso);
-      font-weight: 800;
-      margin-bottom: 8px;
-      line-height: 1.25;
-    }
-
-    .section-header p {
-      color: var(--text-muted);
-      font-size: 0.96rem;
-    }
-
-    /* Nguyên tắc & Vùng trồng */
-    .benefits-section {
-      background: var(--bg-card);
-      border-top: 1px solid var(--border-coffee);
-      border-bottom: 1px solid var(--border-coffee);
-    }
-
-    .benefits-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
-    .benefit-card {
-      background: var(--bg-parchment);
-      border: 1px solid var(--border-coffee);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .benefit-card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--coffee-espresso), var(--coffee-cherry), var(--coffee-leaf));
-    }
-
-    .benefit-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      background: var(--coffee-leaf-soft);
-      color: var(--coffee-leaf);
-      display: grid;
-      place-items: center;
-      margin-bottom: 12px;
-    }
-
-    .benefit-card h3 {
-      font-size: 1.06rem;
-      color: var(--coffee-espresso);
-      margin-bottom: 6px;
-      font-weight: 800;
-    }
-
-    .benefit-card p {
-      color: var(--text-muted);
-      font-size: 0.91rem;
-    }
-
-    .region-strip {
-      margin-top: 22px;
-      background: linear-gradient(135deg, #3A2014 0%, #522E1C 100%);
-      color: #FDF7F0;
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-
-    .region-fact strong {
-      display: block;
-      font-size: 1.05rem;
-      color: #FCD59C;
-      margin-bottom: 2px;
-    }
-
-    .region-fact span {
-      font-size: 0.82rem;
-      color: rgba(253, 247, 240, 0.9);
-      line-height: 1.4;
-      display: block;
-    }
-
-    /* Khung Tra Cứu */
-    .lookup-box {
-      background: var(--bg-card);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      border: 1px solid var(--border-coffee);
-      box-shadow: var(--shadow-md);
-    }
-
-    .lookup-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .search-bar {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 15px;
-      color: var(--coffee-roast);
-      pointer-events: none;
-    }
-
-    .search-bar input {
-      width: 100%;
-      min-height: 50px;
-      padding: 12px 92px 12px 44px;
-      border-radius: 13px;
-      border: 2px solid var(--border-coffee);
-      font-family: inherit;
-      font-size: 0.98rem;
-      color: var(--coffee-espresso);
-      background: var(--bg-parchment);
-      transition: var(--transition);
-    }
-
-    .search-bar input:focus {
-      outline: none;
-      border-color: var(--coffee-cherry);
-      background: #fff;
-      box-shadow: 0 0 0 3px rgba(155, 35, 34, 0.12);
-    }
-
-    .btn-clear-search {
-      position: absolute;
-      right: 8px;
-      min-height: 36px;
-      display: none;
-      align-items: center;
-      gap: 4px;
-      padding: 6px 11px;
-      border-radius: 9px;
-      border: 1px solid var(--border-coffee);
-      background: var(--bg-crema);
-      color: var(--coffee-espresso);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-clear-search.visible {
-      display: inline-flex;
-    }
-
-    .search-suggestions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .suggest-label {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--coffee-roast);
-      margin-right: 2px;
-    }
-
-    .suggest-chip {
-      min-height: 36px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border-coffee);
-      background: var(--bg-parchment);
-      color: var(--coffee-espresso);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-
-    .suggest-chip:hover {
-      background: var(--coffee-honey-soft);
-      border-color: var(--coffee-honey);
-      color: #7A4407;
-    }
-
-    .search-meta-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .search-status {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--coffee-leaf);
-    }
-
-    .filter-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .filter-btn {
-      min-height: 40px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1.5px solid var(--border-coffee);
-      background: var(--bg-parchment);
-      color: var(--coffee-espresso);
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: var(--transition);
-      white-space: nowrap;
-    }
-
-    .filter-btn.active[data-category="all"] {
-      background: var(--coffee-espresso);
-      color: #fff;
-      border-color: var(--coffee-espresso);
-    }
-
-    .filter-btn[data-category="suong-muoi"].active,
-    .filter-btn[data-category="suong-muoi"]:hover {
-      background: var(--frost-accent);
-      color: #fff;
-      border-color: var(--frost-accent);
-    }
-
-    .filter-btn[data-category="han-han"].active,
-    .filter-btn[data-category="han-han"]:hover {
-      background: var(--drought-accent);
-      color: #fff;
-      border-color: var(--drought-accent);
-    }
-
-    .filter-btn[data-category="mua-da"].active,
-    .filter-btn[data-category="mua-da"]:hover {
-      background: var(--hail-accent);
-      color: #fff;
-      border-color: var(--hail-accent);
-    }
-
-    .filter-btn[data-category="sat-lo"].active,
-    .filter-btn[data-category="sat-lo"]:hover {
-      background: var(--erosion-accent);
-      color: #fff;
-      border-color: var(--erosion-accent);
-    }
-
-    .filter-btn[data-category="sau-benh"].active,
-    .filter-btn[data-category="sau-benh"]:hover {
-      background: var(--pest-accent);
-      color: #fff;
-      border-color: var(--pest-accent);
-    }
-
-    /* Disaster Cards */
-    .disaster-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-
-    .disaster-card {
-      --card-bg: var(--bg-parchment);
-      --card-border: var(--border-coffee);
-      --card-accent: var(--coffee-roast);
-      --card-pill: var(--bg-crema);
-
-      background: var(--card-bg);
-      border: 1.5px solid var(--card-border);
-      border-radius: var(--radius-md);
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      transition: var(--transition);
-    }
-
-    .disaster-card[data-tone="suong-muoi"] {
-      --card-bg: var(--frost-bg);
-      --card-border: var(--frost-border);
-      --card-accent: var(--frost-accent);
-      --card-pill: var(--frost-pill);
-    }
-
-    .disaster-card[data-tone="han-han"] {
-      --card-bg: var(--drought-bg);
-      --card-border: var(--drought-border);
-      --card-accent: var(--drought-accent);
-      --card-pill: var(--drought-pill);
-    }
-
-    .disaster-card[data-tone="mua-da"] {
-      --card-bg: var(--hail-bg);
-      --card-border: var(--hail-border);
-      --card-accent: var(--hail-accent);
-      --card-pill: var(--hail-pill);
-    }
-
-    .disaster-card[data-tone="sat-lo"] {
-      --card-bg: var(--erosion-bg);
-      --card-border: var(--erosion-border);
-      --card-accent: var(--erosion-accent);
-      --card-pill: var(--erosion-pill);
-    }
-
-    .disaster-card[data-tone="sau-benh"] {
-      --card-bg: var(--pest-bg);
-      --card-border: var(--pest-border);
-      --card-accent: var(--pest-accent);
-      --card-pill: var(--pest-pill);
-    }
-
-    .disaster-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .disaster-title-wrap {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .disaster-emoji {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--card-pill);
-      color: var(--card-accent);
-      display: grid;
-      place-items: center;
-      font-size: 1.35rem;
-      border: 1px solid var(--card-border);
-      flex-shrink: 0;
-    }
-
-    .disaster-title-wrap h3 {
-      font-size: 1.06rem;
-      color: var(--coffee-espresso);
-      font-weight: 800;
-      line-height: 1.25;
-    }
-
-    .disaster-season {
-      display: inline-block;
-      margin-top: 3px;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: var(--card-pill);
-      color: var(--card-accent);
-      font-size: 0.77rem;
-      font-weight: 700;
-    }
-
-    .btn-speak {
-      min-height: 38px;
-      background: #fff;
-      border: 1.5px solid var(--card-border);
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--card-accent);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-
-    .btn-speak.speaking {
-      background: var(--card-accent);
-      color: #fff;
-      border-color: var(--card-accent);
-    }
-
-    .disaster-visual {
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--card-border);
-      background: #fff;
-    }
-
-    .disaster-visual svg {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .visual-caption {
-      padding: 7px 11px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--card-accent);
-      background: var(--card-pill);
-      border-top: 1px solid var(--card-border);
-    }
-
-    .quick-takeaway {
-      background: #fff;
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.88rem;
-      color: var(--coffee-espresso);
-    }
-
-    .info-block {
-      background: rgba(255, 255, 255, 0.94);
-      padding: 11px 13px;
-      border-radius: 11px;
-      border-left: 4px solid var(--card-accent);
-    }
-
-    .info-block.solution {
-      border-left-color: var(--coffee-leaf);
-      background: #F1F8F2;
-    }
-
-    .info-block strong.block-label {
-      display: block;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--card-accent);
-      margin-bottom: 4px;
-    }
-
-    .info-block.solution strong.block-label {
-      color: var(--coffee-leaf);
-    }
-
-    .info-block p,
-    .info-block ul {
-      font-size: 0.91rem;
-      color: var(--text-main);
-    }
-
-    .info-block ul {
-      padding-left: 17px;
-      display: flex;
-      flex-direction: column;
       gap: 5px;
+      transition: 0.18s ease;
+      text-decoration: none;
     }
 
-    .info-note {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      background: rgba(255, 255, 255, 0.8);
-      padding: 8px 11px;
-      border-radius: 9px;
-      border: 1px dashed var(--card-border);
+    .btn-sm[aria-pressed="true"], .chip.active, .tab.active, .loc-btn.active {
+      background: var(--ink); color: #FFF8F0; border-color: var(--ink);
     }
 
-    mark.hl {
-      background: #FDE047;
-      color: var(--coffee-espresso);
-      padding: 0 3px;
-      border-radius: 4px;
-      font-weight: 700;
+    section { padding: 34px 0; }
+    .sec-head { margin-bottom: 18px; }
+    .sec-head h2 { font-size: clamp(1.32rem, 2.8vw, 1.85rem); font-weight: 800; line-height: 1.25; }
+    .sec-head p { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+
+    .hero {
+      padding: 24px 0 32px;
+      background: linear-gradient(180deg, #FAF6F0 0%, #EFE4D4 100%);
+      border-bottom: 1px solid var(--line);
     }
 
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 32px 16px;
-      color: var(--text-muted);
-      background: var(--bg-parchment);
-      border-radius: var(--radius-md);
-      border: 1px dashed var(--border-coffee);
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; align-items: center; }
+
+    .hero h1 { font-size: clamp(1.5rem, 3.4vw, 2.35rem); font-weight: 800; line-height: 1.2; margin: 8px 0 10px; }
+    .hero h1 span { color: var(--cherry); }
+    .hero p { color: var(--muted); font-size: 0.95rem; margin-bottom: 16px; }
+
+    .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+    .kpi strong { display: block; font-size: 1.05rem; font-weight: 800; color: var(--leaf); }
+    .kpi span { font-size: 0.76rem; color: var(--muted); }
+
+    .hero-svg { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 10px; box-shadow: 0 8px 24px rgba(39,22,14,0.08); }
+    .hero-svg svg { width: 100%; height: auto; display: block; border-radius: 10px; }
+
+    /* 2 Thiên tai trọng tâm + bộ lọc linh hoạt */
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+    .search-box { flex: 1 1 220px; position: relative; }
+    .search-box input {
+      width: 100%; min-height: 44px; padding: 9px 12px; border-radius: 11px;
+      border: 1.5px solid var(--line); background: var(--card); font-family: inherit; font-size: 0.92rem; color: var(--ink);
     }
 
-    /* Glossary */
-    .glossary-bar {
-      margin-top: 28px;
-      padding-top: 22px;
-      border-top: 1px dashed var(--border-coffee);
-    }
+    .hazards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 
-    .glossary-bar h3 {
-      font-size: 1.1rem;
-      color: var(--coffee-espresso);
-      margin-bottom: 12px;
+    .hazard-card {
+      background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r);
+      padding: 16px; display: flex; flex-direction: column; gap: 11px;
     }
+    .hazard-card[data-h="frost"] { border-color: #B4D7EC; background: var(--frost-bg); }
+    .hazard-card[data-h="drought"] { border-color: #F0CCA0; background: var(--drought-bg); }
 
-    .glossary-chips {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
+    .hazard-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .hazard-top h3 { font-size: 1.12rem; font-weight: 800; }
+    .hazard-top small { font-size: 0.78rem; font-weight: 700; color: var(--muted); }
 
-    .glossary-item {
-      background: var(--bg-parchment);
-      border: 1px solid var(--border-coffee);
-      padding: 13px 14px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-    }
+    .hazard-svg { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 6px; }
+    .hazard-svg svg { width: 100%; height: auto; display: block; }
 
-    .glossary-item.dimmed { opacity: 0.42; }
-    .glossary-item.matched {
-      border-color: var(--coffee-honey);
-      background: var(--coffee-honey-soft);
-    }
+    .intro-brief { background: #fff; border-radius: 11px; padding: 11px 13px; border-left: 4px solid var(--frost); font-size: 0.9rem; }
+    .hazard-card[data-h="drought"] .intro-brief { border-left-color: var(--drought); }
 
-    .glossary-item strong.term-title {
-      color: var(--coffee-espresso);
-      display: block;
-      margin-bottom: 3px;
-    }
+    .do-dont { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .box-do, .box-dont { background: #fff; border-radius: 11px; padding: 10px 12px; font-size: 0.85rem; }
+    .box-do { border: 1px solid #B7DEC2; }
+    .box-dont { border: 1px solid #F1C2C2; }
+    .box-do strong { color: var(--leaf); display: block; margin-bottom: 4px; }
+    .box-dont strong { color: var(--high); display: block; margin-bottom: 4px; }
+    .do-dont ul { padding-left: 15px; display: flex; flex-direction: column; gap: 4px; }
 
-    /* Quy trình 5 bước & Lịch mùa vụ */
-    .handbook-extra {
-      margin-top: 32px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-coffee);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      box-shadow: var(--shadow-md);
-    }
+    /* Vi địa hình & bản cụ thể theo mức độ */
+    .panel { background: var(--card); border: 1.5px solid var(--line); border-radius: var(--r); padding: 16px; }
 
-    .handbook-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-      border-bottom: 2px solid var(--bg-crema);
-      padding-bottom: 12px;
-    }
+    .map-switch { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .map-frame { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px; margin-bottom: 14px; }
+    .map-frame svg { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .map-note { font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
 
-    .tab-btn {
-      min-height: 44px;
-      padding: 10px 16px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border-coffee);
-      background: var(--bg-parchment);
-      color: var(--coffee-espresso);
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
+    .topo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+    .topo-card { border: 1.5px solid var(--line); border-radius: 12px; padding: 13px; background: var(--bg); display: flex; flex-direction: column; gap: 8px; }
 
-    .tab-btn.active {
-      background: var(--coffee-espresso);
-      color: #FDE9D4;
-      border-color: var(--coffee-espresso);
-    }
+    .badge { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; }
+    .b-low { background: var(--low-bg); color: var(--low); }
+    .b-mid { background: var(--mid-bg); color: var(--mid); }
+    .b-high { background: var(--high-bg); color: var(--high); }
 
+    .risk-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-size: 0.83rem; font-weight: 700; }
+    .topo-card p { font-size: 0.85rem; color: var(--muted); }
+    .topo-action { background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px; font-size: 0.84rem; }
+
+    .village-picker { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .village-result { background: var(--leaf-bg); border: 1px solid #B5D9BE; border-radius: 12px; padding: 12px 14px; font-size: 0.89rem; }
+
+    /* Cải tiến cẩm nang in & nhật ký */
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .tab-panel { display: none; }
     .tab-panel.active { display: block; }
 
-    .steps-timeline {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-    }
+    .steps-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+    .step-box { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 13px; }
+    .step-box strong { color: var(--cherry); font-size: 0.82rem; display: block; }
+    .step-box h4 { font-size: 0.98rem; margin: 2px 0 6px; }
+    .step-box p { font-size: 0.86rem; color: var(--muted); }
 
-    .step-card {
-      background: var(--bg-parchment);
-      border: 1px solid var(--border-coffee);
-      border-radius: 13px;
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .cal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .cal-item { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px; font-size: 0.85rem; }
+    .cal-item strong { color: var(--leaf); display: block; margin-bottom: 4px; }
 
-    .step-badge {
-      display: inline-block;
-      align-self: flex-start;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: var(--coffee-cherry);
-      color: #fff;
-      font-size: 0.76rem;
-      font-weight: 800;
+    .log-form { display: grid; grid-template-columns: 110px 1fr 1fr 1fr auto; gap: 8px; margin-bottom: 12px; }
+    .log-form input, .log-form select {
+      min-height: 42px; padding: 8px 10px; border-radius: 9px;
+      border: 1px solid var(--line); background: #fff; font-family: inherit; font-size: 0.86rem; color: var(--ink);
     }
+    .btn-save { min-height: 42px; padding: 8px 14px; border-radius: 9px; border: none; background: var(--leaf); color: #fff; font-family: inherit; font-weight: 700; cursor: pointer; }
 
-    .step-card h4 {
-      font-size: 0.96rem;
-      color: var(--coffee-espresso);
-    }
-
-    .step-card p {
-      font-size: 0.87rem;
-      color: var(--text-muted);
-    }
-
-    .replant-callout {
-      margin-top: 16px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      background: var(--coffee-honey-soft);
-      border: 1px solid rgba(185, 119, 35, 0.35);
-      font-size: 0.9rem;
-      color: var(--coffee-espresso);
-    }
-
-    .calendar-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-
-    .calendar-card {
-      background: var(--bg-parchment);
-      border: 1px solid var(--border-coffee);
-      border-left: 5px solid var(--coffee-roast);
-      border-radius: 12px;
-      padding: 14px 16px;
-    }
-
-    .calendar-card h4 {
-      color: var(--coffee-cherry);
-      font-size: 0.98rem;
-      margin-bottom: 3px;
-    }
-
-    .calendar-card .stage {
-      font-weight: 700;
-      font-size: 0.87rem;
-      color: var(--coffee-espresso);
-      margin-bottom: 5px;
-    }
-
-    .calendar-card p {
-      font-size: 0.87rem;
-      color: var(--text-muted);
-    }
-
-    /* Sổ tay 5 cột */
-    .notebook-header-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .notebook-header-row h4 {
-      color: var(--coffee-espresso);
-      font-size: 1rem;
-    }
-
-    .btn-mini {
-      min-height: 40px;
-      padding: 8px 13px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border-coffee);
-      background: var(--bg-parchment);
-      color: var(--coffee-espresso);
-      font-family: inherit;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-mini:hover {
-      background: var(--coffee-espresso);
-      color: #fff;
-      border-color: var(--coffee-espresso);
-    }
-
-    .notebook-form {
-      display: grid;
-      grid-template-columns: 115px 1fr 1fr 1fr 1fr auto;
-      gap: 8px;
-      margin-bottom: 12px;
-      background: var(--bg-parchment);
-      padding: 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border-coffee);
-    }
-
-    .notebook-form input,
-    .notebook-form select {
-      width: 100%;
-      min-height: 42px;
-      padding: 9px 10px;
-      border-radius: 9px;
-      border: 1px solid var(--border-coffee);
-      font-family: inherit;
-      font-size: 0.88rem;
-      color: var(--coffee-espresso);
-      background: #fff;
-    }
-
-    .btn-add-log {
-      min-height: 42px;
-      padding: 9px 14px;
-      border-radius: 9px;
-      border: none;
-      background: var(--coffee-leaf);
-      color: #fff;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .notebook-wrap {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      border: 1px solid var(--border-coffee);
-      border-radius: 12px;
-    }
-
-    .scroll-hint {
-      display: none;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-bottom: 6px;
-    }
-
-    .notebook-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 640px;
-      font-size: 0.87rem;
-    }
-
-    .notebook-table th {
-      background: var(--coffee-espresso);
-      color: #FDE9D4;
-      text-align: left;
-      padding: 10px 12px;
-      font-weight: 700;
-    }
-
-    .notebook-table td {
-      padding: 10px 12px;
-      border-top: 1px solid var(--border-coffee);
-      background: #fff;
-    }
-
-    .btn-del-row {
-      min-height: 34px;
-      background: none;
-      border: 1px solid var(--border-coffee);
-      color: var(--coffee-cherry);
-      border-radius: 7px;
-      padding: 4px 9px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* CTA Section */
-    .cta-section {
-      padding: 20px 0 56px;
-    }
-
-    .cta-banner {
-      background: linear-gradient(135deg, #2B170E 0%, #522D1C 50%, #2A5330 100%);
-      color: #fff;
-      border-radius: var(--radius-lg);
-      padding: 30px 24px;
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 24px;
-      align-items: center;
-      box-shadow: var(--shadow-lg);
-    }
-
-    .cta-banner h2 {
-      font-size: clamp(1.38rem, 2.6vw, 2rem);
-      font-weight: 800;
-      margin-bottom: 10px;
-      line-height: 1.25;
-    }
-
-    .cta-banner p {
-      color: rgba(255, 248, 240, 0.9);
-      font-size: 0.95rem;
-      margin-bottom: 18px;
-    }
-
-    .cta-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .btn-white {
-      background: #FFF9F2;
-      color: var(--coffee-espresso);
-    }
-
-    .btn-outline-white {
-      background: transparent;
-      color: #fff;
-      border: 2px solid rgba(255, 248, 240, 0.65);
-    }
-
-    .cta-hotline-card {
-      background: rgba(255, 255, 255, 0.11);
-      border: 1px solid rgba(253, 213, 156, 0.3);
-      border-radius: var(--radius-md);
-      padding: 18px;
-    }
-
-    .cta-hotline-card h4 {
-      font-size: 0.96rem;
-      margin-bottom: 8px;
-      color: #FCD59C;
-    }
-
-    .cta-hotline-card p {
-      font-size: 0.87rem;
-      margin-bottom: 7px;
-    }
-
-    /* FAQ */
-    .faq-section {
-      background: var(--bg-card);
-      border-top: 1px solid var(--border-coffee);
-    }
-
-    .faq-toolbar {
-      max-width: 860px;
-      margin: 0 auto 12px;
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .faq-list {
-      max-width: 860px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-
-    .faq-item {
-      background: var(--bg-parchment);
-      border: 1px solid var(--border-coffee);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-    }
-
-    .faq-item.open {
-      border-color: var(--coffee-cherry);
-    }
-
-    .faq-question {
-      width: 100%;
-      min-height: 52px;
-      padding: 15px 16px;
-      background: none;
-      border: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      text-align: left;
-      font-family: inherit;
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--coffee-espresso);
-      cursor: pointer;
-    }
-
-    .faq-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: var(--bg-card);
-      border: 1px solid var(--border-coffee);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      transition: transform 0.22s ease;
-    }
-
-    .faq-item.open .faq-icon {
-      transform: rotate(45deg);
-      background: var(--coffee-cherry);
-      color: #fff;
-      border-color: var(--coffee-cherry);
-    }
-
-    .faq-answer {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.32s ease;
-    }
-
-    .faq-answer-inner {
-      padding: 0 16px 16px;
-      color: var(--text-muted);
-      font-size: 0.93rem;
-      line-height: 1.65;
-    }
-
-    /* Footer & Floating Controls */
-    footer {
-      background: var(--coffee-espresso);
-      color: rgba(251, 246, 240, 0.86);
-      padding: 30px 0 24px;
-      font-size: 0.88rem;
-    }
-
-    .footer-grid {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .footer-brand {
-      color: #FDE9D4;
-      font-weight: 800;
-      font-size: 1rem;
-    }
-
-    .back-to-top {
-      position: fixed;
-      right: 16px;
-      bottom: calc(16px + env(safe-area-inset-bottom));
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: var(--coffee-cherry);
-      color: #fff;
-      border: none;
-      box-shadow: var(--shadow-md);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(12px);
-      transition: var(--transition);
-      z-index: 90;
-    }
-
-    .back-to-top.visible {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 0.85rem; }
+    th { background: var(--ink); color: #FFF8F0; text-align: left; padding: 9px 11px; }
+    td { padding: 9px 11px; border-top: 1px solid var(--line); background: #fff; }
 
     .toast {
-      position: fixed;
-      bottom: calc(20px + env(safe-area-inset-bottom));
-      left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: var(--coffee-espresso);
-      color: #FDE9D4;
-      padding: 11px 18px;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: 0.88rem;
-      box-shadow: var(--shadow-lg);
-      opacity: 0;
-      transition: var(--transition);
-      z-index: 200;
-      text-align: center;
-      max-width: 92vw;
+      position: fixed; bottom: calc(16px + env(safe-area-inset-bottom)); left: 50%;
+      transform: translateX(-50%); background: var(--ink); color: #FFF8F0;
+      padding: 10px 16px; border-radius: 10px; font-size: 0.85rem; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: 0.2s; z-index: 200; max-width: 92vw; text-align: center;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .hazards-grid, .topo-grid, .steps-3, .cal-grid { grid-template-columns: 1fr; }
+      .log-form { grid-template-columns: 1fr 1fr; }
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    @media print {
-      header, .hero-cta-group, .lookup-controls, .handbook-tabs, .btn-speak, .cta-section, .back-to-top, .notebook-form, .btn-mini, .btn-del-row, .faq-toolbar, .scroll-hint {
-        display: none !important;
-      }
-      body { background: #fff; }
-      .tab-panel { display: block !important; margin-bottom: 20px; }
-      .disaster-card, .step-card, .calendar-card { break-inside: avoid; }
-    }
-
-    body.print-notebook-only header,
-    body.print-notebook-only .hero,
-    body.print-notebook-only .benefits-section,
-    body.print-notebook-only .lookup-controls,
-    body.print-notebook-only .disaster-grid,
-    body.print-notebook-only .glossary-bar,
-    body.print-notebook-only .handbook-tabs,
-    body.print-notebook-only #tab-phuc-hoi,
-    body.print-notebook-only .calendar-grid,
-    body.print-notebook-only .cta-section,
-    body.print-notebook-only .faq-section,
-    body.print-notebook-only footer,
-    body.print-notebook-only .section-header {
-      display: none !important;
-    }
-
-    @media (max-width: 1024px) {
-      .region-strip { grid-template-columns: repeat(2, 1fr); }
-      .notebook-form { grid-template-columns: 1fr 1fr; }
-    }
-
-    @media (max-width: 960px) {
-      .hero-grid, .cta-banner { grid-template-columns: 1fr; }
-      .benefits-grid { grid-template-columns: 1fr; }
-      .disaster-grid, .glossary-chips, .calendar-grid { grid-template-columns: 1fr; }
-    }
-
-    /* Tối ưu riêng cho điện thoại (<= 768px) */
-    @media (max-width: 768px) {
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
-        background: var(--bg-parchment);
-        flex-direction: column;
-        align-items: stretch;
-        gap: 4px;
-        padding: 12px 16px 16px;
-        border-bottom: 1px solid var(--border-coffee);
-        box-shadow: var(--shadow-md);
-      }
-      .nav-links.open { display: flex; }
-      .nav-links a { padding: 10px 4px; font-size: 1rem; }
-      .menu-toggle { display: inline-flex; }
-
-      .hero { padding: 20px 0 36px; }
-      .hero-cta-group .btn { width: 100%; }
-      .hero-stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-      .stat-item { padding: 9px 8px; }
-      .stat-item strong { font-size: 1rem; }
-      .stat-item span { font-size: 0.74rem; }
-
-      /* Cuộn ngang mượt cho dải gợi ý và dải lọc trên màn hình hẹp */
-      .search-suggestions,
-      .filter-tabs {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-        padding-bottom: 4px;
-      }
-      .search-suggestions::-webkit-scrollbar,
-      .filter-tabs::-webkit-scrollbar { display: none; }
-      .suggest-label, .suggest-chip, .filter-btn { flex-shrink: 0; }
-
-      .scroll-hint { display: block; }
-      .region-strip, .notebook-form { grid-template-columns: 1fr; }
-      .lookup-box, .handbook-extra { padding: 16px 13px; border-radius: 18px; }
-      .cta-banner { padding: 24px 18px; }
-      .cta-actions .btn { width: 100%; }
-    }
-
-    @media (max-width: 380px) {
-      .hero-stats { grid-template-columns: 1fr; }
-      .brand span { font-size: 0.9rem; }
+    @media (max-width: 600px) {
+      .kpis, .do-dont { grid-template-columns: 1fr; }
+      .log-form { grid-template-columns: 1fr; }
+      .toolbar { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+      .toolbar::-webkit-scrollbar { display: none; }
+      .toolbar > * { flex-shrink: 0; }
+      .search-box { flex: 0 0 210px; }
     }
   </style>
 </head>
 <body>
-
-  <!-- Header -->
-  <header id="site-header">
-    <div class="container nav-wrap">
+  <header>
+    <div class="container nav">
       <a href="#top" class="brand">
-        <span class="brand-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <ellipse cx="11.5" cy="13" rx="6.5" ry="8.5" transform="rotate(-18 11.5 13)" fill="#A95C32" stroke="#FDE9D4" stroke-width="1.6"/>
-            <path d="M9.5 6.5C11.5 10.5 11.5 15 13.2 19.5" stroke="#2B170E" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M15 4C18.5 3.8 20.5 6 20 9C17 9.4 15.2 7.5 15 4Z" fill="#5FA064" stroke="#FDE9D4" stroke-width="1.2"/>
-          </svg>
-        </span>
-        <span>
-          Cẩm Nang Cà Phê Arabica
-          <small>Xã Mường Ảng • Điện Biên</small>
-        </span>
+        <span>🌿</span>
+        <span>Cẩm Nang Cà Phê Arabica <small>Xã Mường Ảng • Điện Biên</small></span>
       </a>
-
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#nguyen-tac">Nguyên tắc</a></li>
-        <li><a href="#tra-cuu">Tra cứu thiên tai</a></li>
-        <li><a href="#phuc-hoi-mua-vu">Phục hồi &amp; Mùa vụ</a></li>
-        <li><a href="#faq">Hỏi đáp</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <button type="button" class="btn-font-toggle" id="font-toggle" aria-pressed="false" title="Bật/tắt chữ cỡ lớn dễ đọc ngoài trời">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
-          Chữ lớn
-        </button>
-        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Mở menu">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
+      <div class="nav-right">
+        <a href="#vi-dia-hinh" class="btn-sm">Bản &amp; Mức độ</a>
+        <a href="#cam-nang" class="btn-sm">Cẩm nang</a>
+        <button type="button" class="btn-sm" id="btn-font" aria-pressed="false">A+ Chữ lớn</button>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero Section -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="hero-badge">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-            Tra cứu nhanh trên điện thoại • Cà phê Arabica Mường Ảng
-          </div>
-          <h1>
-            Thích ứng <span class="accent-cherry">Sương muối &amp; Hạn hán</span> cho <span class="accent-leaf">Cà phê Arabica</span>
-          </h1>
-          <p class="lead">
-            Tra cứu nhanh dấu hiệu thời tiết nguy hiểm, cách xử lý bằng vật liệu sẵn có tại bản và quy trình phục hồi vườn cây cho <strong>2.112,6 ha cà phê</strong> tại <strong>23 thôn, bản</strong> xã Mường Ảng, tỉnh Điện Biên.
-          </p>
-          <div class="hero-cta-group">
-            <a href="#tra-cuu" class="btn btn-primary">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              Tra cứu thiên tai ngay
-            </a>
-            <a href="#phuc-hoi-mua-vu" class="btn btn-secondary">
-              5 bước phục hồi &amp; Lịch mùa vụ
-            </a>
-          </div>
-          <div class="hero-stats">
-            <div class="stat-item">
-              <strong>2.112,6 ha</strong>
-              <span>Diện tích cà phê toàn xã</span>
-            </div>
-            <div class="stat-item">
-              <strong>23 bản</strong>
-              <span>&gt;4.200 hộ • 17 dân tộc</span>
-            </div>
-            <div class="stat-item">
-              <strong>15 – 24°C</strong>
-              <span>Nhiệt độ ưa thích</span>
-            </div>
+          <h1>Thích ứng <span>Sương muối &amp; Hạn hán</span> cho cà phê Arabica Mường Ảng</h1>
+          <p>Tra cứu nhanh theo vi địa hình vườn và 23 thôn, bản xã Mường Ảng (hợp nhất TT. Mường Ảng, Ẳng Cang, Ẳng Nưa) với ưu tiên rõ rệt cho sương muối và hạn hán.</p>
+          <div class="kpis">
+            <div class="kpi"><strong>2.112,57 ha</strong><span>Cà phê toàn xã (1.662,57 ha kinh doanh)</span></div>
+            <div class="kpi"><strong>25% diện tích</strong><span>Sương muối cao/rất cao (~22,1 km²)</span></div>
+            <div class="kpi"><strong>42% diện tích</strong><span>Hạn hán cao/rất cao (T2–T4)</span></div>
           </div>
         </div>
+        <div class="hero-svg">
+          <!-- Minh họa mặt cắt địa hình Mường Ảng: trũng đọng sương vs đồi dốc khô hạn -->
+          <svg viewBox="0 0 420 175" aria-label="Sơ đồ phân hóa sương muối ở vùng trũng và hạn hán ở đồi dốc Mường Ảng">
+            <rect width="420" height="175" fill="#F6EFE4"/>
+            <path d="M0 122 Q65 144 130 112 T285 68 L420 42 L420 175 L0 175 Z" fill="#C99A6B"/>
+            <path d="M0 122 Q65 144 130 112 T285 68 L420 42 L420 56 L285 80 T130 124 Q65 156 0 134 Z" fill="#255231"/>
+            <ellipse cx="66" cy="136" rx="34" ry="8" fill="#5BA8D4"/>
+            <path d="M52 72 L78 118" stroke="#0C4E73" stroke-width="2.2" stroke-dasharray="4 3"/>
+            <rect x="12" y="14" width="142" height="44" rx="8" fill="#EEF7FC" stroke="#0C4E73"/>
+            <text x="20" y="32" fill="#0C4E73" font-size="11" font-weight="800">Thung lũng / khe trũng</text>
+            <text x="20" y="48" fill="#27160E" font-size="10.5">Sương muối CAO (T12–T1)</text>
+            <circle cx="372" cy="34" r="16" fill="#E07A16"/>
+            <rect x="220" y="14" width="140" height="44" rx="8" fill="#FFF7EB" stroke="#944006"/>
+            <text x="228" y="32" fill="#944006" font-size="11" font-weight="800">Đồi cao / sườn dốc lớn</text>
+            <text x="228" y="48" fill="#27160E" font-size="10.5">Hạn hán CAO (T2–T4)</text>
+          </svg>
+        </div>
+      </div>
+    </section>
 
-        <div class="hero-card">
-          <div class="hero-artwork">
-            <svg viewBox="0 0 420 146" width="100%" aria-label="Minh họa cành cà phê Arabica chín đỏ trên nương đồi Mường Ảng">
-              <defs>
-                <linearGradient id="hillGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#3E6E44" stop-opacity="0.78"/>
-                  <stop offset="100%" stop-color="#254229" stop-opacity="0.96"/>
-                </linearGradient>
-                <radialGradient id="cherryGrad" cx="35%" cy="30%" r="70%">
-                  <stop offset="0%" stop-color="#E85A4F"/>
-                  <stop offset="55%" stop-color="#9B2322"/>
-                  <stop offset="100%" stop-color="#581010"/>
-                </radialGradient>
-              </defs>
-              <path d="M0 116 Q85 70 180 98 T340 84 L420 100 L420 146 L0 146 Z" fill="url(#hillGrad)"/>
-              <path d="M0 128 Q130 96 260 122 T420 114 L420 146 L0 146 Z" fill="#1E3521" opacity="0.78"/>
-              <path d="M22 64 Q145 56 300 80" stroke="#8C5B3C" stroke-width="6.5" stroke-linecap="round" fill="none"/>
-              <path d="M68 61 C54 28 96 18 112 54 C94 66 78 66 68 61Z" fill="#4C8B52" stroke="#D9EAD3" stroke-width="1.3"/>
-              <path d="M136 62 C130 26 176 22 182 58 C162 68 144 68 136 62Z" fill="#3D7A44" stroke="#D9EAD3" stroke-width="1.3"/>
-              <path d="M210 69 C214 32 260 38 252 74 C232 80 218 76 210 69Z" fill="#4C8B52" stroke="#D9EAD3" stroke-width="1.3"/>
-              <path d="M108 68 C90 100 126 118 144 84 C130 72 118 68 108 68Z" fill="#2F6637" stroke="#CBE3C4" stroke-width="1.2"/>
-              <path d="M256 76 C266 104 304 102 294 72 C278 68 264 71 256 76Z" fill="#3D7A44" stroke="#CBE3C4" stroke-width="1.2"/>
-              <circle cx="114" cy="64" r="10" fill="url(#cherryGrad)"/>
-              <circle cx="131" cy="69" r="9.5" fill="url(#cherryGrad)"/>
-              <circle cx="122" cy="80" r="9.5" fill="#B8322F"/>
-              <circle cx="190" cy="67" r="10.5" fill="url(#cherryGrad)"/>
-              <circle cx="204" cy="74" r="10" fill="url(#cherryGrad)"/>
-              <circle cx="195" cy="84" r="9" fill="#B8322F"/>
-              <circle cx="244" cy="76" r="9.5" fill="url(#cherryGrad)"/>
-              <g transform="translate(298,74)">
-                <circle cx="0" cy="-6" r="4.2" fill="#FFFDF8"/>
-                <circle cx="6" cy="-2" r="4.2" fill="#FFFDF8"/>
-                <circle cx="4" cy="5" r="4.2" fill="#FFFDF8"/>
-                <circle cx="-4" cy="5" r="4.2" fill="#FFFDF8"/>
-                <circle cx="-6" cy="-2" r="4.2" fill="#FFFDF8"/>
-                <circle cx="0" cy="0" r="3.2" fill="#F2B84B"/>
-              </g>
-              <rect x="266" y="10" width="144" height="44" rx="9" fill="rgba(36,18,10,0.88)" stroke="#FCD59C" stroke-width="1.2"/>
-              <text x="276" y="28" fill="#FCD59C" class="svg-md" font-weight="800">Vùng lõi cao ~600 m</text>
-              <text x="276" y="45" fill="#FFF7ED" class="svg-md" font-weight="600">Chín ≥95% • Cafein ≥1,21%</text>
-            </svg>
-            <div class="hero-artwork-caption">
-              <span>🌿 Arabica (Catimor &amp; THA1)</span>
-              <span>Biên độ nhiệt 8,5–11,5°C</span>
-            </div>
+    <!-- 2 LOẠI THIÊN TAI TRỌNG TÂM: SƯƠNG MUỐI & HẠN HÁN -->
+    <section id="thien-tai">
+      <div class="container">
+        <div class="sec-head">
+          <h2>2 thiên tai trọng tâm trên cà phê Arabica</h2>
+          <p>Giới thiệu ngắn gọn, tranh minh họa trực quan và thao tác làm đúng – tránh sai khi ra vườn.</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <input type="search" id="q-hazard" placeholder="Lọc nhanh (vd: 0°C, rễ tơ, tủ gốc, rửa sương)..." aria-label="Tìm nhanh trong nội dung thiên tai" />
           </div>
+          <button type="button" class="chip active" data-h="all">Tất cả (2)</button>
+          <button type="button" class="chip" data-h="frost">❄️ Sương muối</button>
+          <button type="button" class="chip" data-h="drought">☀️ Hạn hán</button>
+        </div>
 
-          <div class="hero-card-body">
-            <div class="hero-card-header">
+        <div class="hazards-grid" id="hazards-grid">
+          <article class="hazard-card" data-h="frost">
+            <div class="hazard-top">
               <div>
-                <strong style="color: var(--coffee-espresso); font-size: 0.98rem;">Chạm chọn thiên tai theo mùa</strong>
-                <div style="font-size: 0.8rem; color: var(--text-muted);">Nhảy thẳng tới cách xử lý chi tiết</div>
+                <h3>❄️ Sương muối (T12 – T1)</h3>
+                <small>Đêm quang mây, lặng gió • Bề mặt lá ~0°C • &lt;5°C ngừng quang hợp</small>
               </div>
-              <span class="season-pill">3 mốc chính</span>
+              <button type="button" class="btn-sm" data-speak="frost">🔊 Nghe</button>
             </div>
+            <div class="hazard-svg">
+              <svg viewBox="0 0 380 120" aria-label="Minh họa sương muối đóng băng bề mặt lá và rửa sương trước nắng lên">
+                <rect width="380" height="120" fill="#F7FCFF"/>
+                <circle cx="52" cy="46" r="22" fill="#DCEEF8" stroke="#0C4E73" stroke-width="1.5"/>
+                <text x="36" y="50" fill="#0C4E73" font-size="12" font-weight="800">0°C</text>
+                <text x="22" y="84" fill="#0C4E73" font-size="10.5" font-weight="700">Đêm lặng gió</text>
+                <ellipse cx="168" cy="54" rx="46" ry="20" fill="#4E7D54"/>
+                <circle cx="152" cy="50" r="3.5" fill="#fff"/><circle cx="174" cy="58" r="3.5" fill="#fff"/><circle cx="186" cy="46" r="3" fill="#fff"/>
+                <text x="120" y="92" fill="#27160E" font-size="10.5" font-weight="700">Băng bám lá → cháy táp</text>
+                <rect x="236" y="24" width="132" height="66" rx="9" fill="#0C4E73"/>
+                <text x="246" y="44" fill="#fff" font-size="10.5" font-weight="800">Rửa sương TRƯỚC</text>
+                <text x="246" y="59" fill="#fff" font-size="10.5" font-weight="800">khi mặt trời mọc</text>
+                <text x="246" y="76" fill="#D5EEFC" font-size="9.5">Chờ hết rét mới tỉa cành</text>
+              </svg>
+            </div>
+            <p class="intro-brief"><strong>Giới thiệu nhanh:</strong> Không khí lạnh trượt xuống vùng trũng đêm quang mây, lặng gió làm đóng băng mô non, gây cháy lá và rụng hoa/quả non. Rét đậm (13–15°C) chỉ làm chậm lớn tạm thời; sương muối mới phá hủy mô trực tiếp.</p>
+            <div class="do-dont">
+              <div class="box-do">
+                <strong>✓ Nên làm</strong>
+                <ul>
+                  <li>Tưới rửa sương <em>trước</em> mặt trời mọc.</li>
+                  <li>Che cây non, hun khói nhẹ đầu gió (an toàn lửa).</li>
+                  <li>Đợi qua hết đợt rét mới tỉa cành cháy.</li>
+                </ul>
+              </div>
+              <div class="box-dont">
+                <strong>✕ Tránh làm</strong>
+                <ul>
+                  <li>Tưới rửa sương muộn khi nắng đã lên cao.</li>
+                  <li>Cắt tỉa vội ngay sau đợt sương đầu tiên.</li>
+                  <li>Tủ vật liệu sát dính cổ rễ cây.</li>
+                </ul>
+              </div>
+            </div>
+          </article>
 
-            <div class="quick-alert-list">
-              <div class="quick-alert-item" data-tone="suong-muoi" data-jump="suong-muoi" role="button" tabindex="0">
-                <div class="alert-icon" style="background: var(--frost-pill); color: var(--frost-accent);">❄️</div>
-                <div>
-                  <h4>Rét hại &amp; Sương muối (T12 – T2)</h4>
-                  <p>Ngày &lt;13°C; dưới 5°C ngừng quang hợp, cháy đen lá &amp; chồi non.</p>
-                </div>
+          <article class="hazard-card" data-h="drought">
+            <div class="hazard-top">
+              <div>
+                <h3>☀️ Hạn hán &amp; Gió Lào (T2 – T4)</h3>
+                <small>Thiếu hụt ẩm ~212 mm • Đất tầng 0–30 cm khô kiệt • Nở hoa – đậu quả</small>
               </div>
-              <div class="quick-alert-item" data-tone="han-han" data-jump="han-han" role="button" tabindex="0">
-                <div class="alert-icon" style="background: var(--drought-pill); color: var(--drought-accent);">☀️</div>
-                <div>
-                  <h4>Hạn hán &amp; Gió Lào (T3 – T4)</h4>
-                  <p>Đất 0–30 cm khô kiệt khiến &gt;80% rễ tơ khát nước, rụng hoa &amp; quả non.</p>
-                </div>
+              <button type="button" class="btn-sm" data-speak="drought">🔊 Nghe</button>
+            </div>
+            <div class="hazard-svg">
+              <svg viewBox="0 0 380 120" aria-label="Minh họa hạn hán tầng đất 0–30 cm và tủ gốc cách thân 10–15 cm, dày 5–10 cm">
+                <rect width="380" height="120" fill="#FFFDF8"/>
+                <rect x="0" y="76" width="380" height="44" fill="#B8824B"/>
+                <rect x="0" y="76" width="210" height="16" fill="#D9A76A"/>
+                <path d="M105 76 L105 32" stroke="#4D2D18" stroke-width="5"/>
+                <rect x="64" y="64" width="26" height="12" rx="4" fill="#255231"/>
+                <rect x="120" y="64" width="26" height="12" rx="4" fill="#255231"/>
+                <text x="16" y="28" fill="#944006" font-size="10.5" font-weight="800">Tủ cách gốc 10–15 cm</text>
+                <text x="16" y="42" fill="#944006" font-size="10.5" font-weight="800">Dày 5–10 cm (chừa cổ rễ)</text>
+                <rect x="220" y="20" width="148" height="68" rx="9" fill="#944006"/>
+                <text x="230" y="40" fill="#fff" font-size="10.5" font-weight="800">Rễ tơ (0–30 cm) khát nước</text>
+                <text x="230" y="56" fill="#FDECCF" font-size="9.5">→ Rụng hoa, lép hạt</text>
+                <text x="230" y="73" fill="#FDECCF" font-size="9.5">→ Rãnh đồng mức + Kali</text>
+              </svg>
+            </div>
+            <p class="intro-brief"><strong>Giới thiệu nhanh:</strong> Mùa khô (T10–T4) kéo dài và gay gắt vào tháng 2–4, nhất là năm El Niño và khi có gió Lào, làm đất 0–30 cm khô kiệt đúng lúc nở hoa – đậu quả non, gây rụng hoa và giảm năng suất nặng.</p>
+            <div class="do-dont">
+              <div class="box-do">
+                <strong>✓ Nên làm</strong>
+                <ul>
+                  <li>Tủ gốc cách thân 10–15 cm, dày 5–10 cm (chừa cổ rễ).</li>
+                  <li>Đào rãnh đồng mức giữ nước, chống xói mòn.</li>
+                  <li>Tưới tập trung lúc nở hoa – đậu quả; bổ sung Kali.</li>
+                </ul>
               </div>
-              <div class="quick-alert-item" data-tone="mua-da" data-jump="mua-da" role="button" tabindex="0">
-                <div class="alert-icon" style="background: var(--hail-pill); color: var(--hail-accent);">🌩️</div>
-                <div>
-                  <h4>Mưa đá &amp; Dông lốc giao mùa (T3)</h4>
-                  <p>Nắng hạn xen rét kèm mưa đá làm rụng sạch hoa mới nở, gãy cành.</p>
-                </div>
+              <div class="box-dont">
+                <strong>✕ Tránh làm</strong>
+                <ul>
+                  <li>Đắp phủ sát cổ rễ gây thối cổ rễ.</li>
+                  <li>Bón phân vô cơ khi đất đang khô kiệt.</li>
+                  <li>Tưới lắt nhắt giữa trưa nắng gắt.</li>
+                </ul>
               </div>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Nguyên tắc thực hành & Vùng trồng -->
-    <section id="nguyen-tac" class="benefits-section">
+    <!-- VI ĐỊA HÌNH, BẢN ĐỒ & 23 THÔN BẢN THEO MỨC ĐỘ THẤP - TRUNG BÌNH - CAO -->
+    <section id="vi-dia-hinh">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">3 nguyên tắc thực hành ngoài vườn</span>
-          <h2>Dễ làm, ít tốn kém, đúng thời điểm</h2>
-          <p>Tóm gọn cách nhận biết sớm rủi ro và dùng vật liệu sẵn có tại bản để bảo vệ vườn cà phê.</p>
+        <div class="sec-head">
+          <h2>Mức độ ảnh hưởng (Thấp – Trung bình – Cao) theo vi địa hình &amp; 23 bản</h2>
+          <p>Đối chiếu bản đồ phân vùng xã Mường Ảng với 3 dạng vi địa hình vườn và chọn bản cụ thể để xem mức nguy cơ.</p>
         </div>
 
-        <div class="benefits-grid">
-          <article class="benefit-card">
-            <div class="benefit-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
-            <h3>Nhận diện sớm ngưỡng nguy hiểm</h3>
-            <p>Phân biệt lúc lạnh khô có lợi (phân hóa mầm hoa) với sương muối (&lt;5°C cháy mô non) và hạn hán tầng đất mặt 0–30 cm.</p>
-          </article>
+        <div class="panel">
+          <div class="map-switch">
+            <button type="button" class="loc-btn active" data-map="frost">🗺️ Bản đồ Sương muối (Hình 3.1)</button>
+            <button type="button" class="loc-btn" data-map="drought">🗺️ Bản đồ Hạn hán (Hình 3.2)</button>
+          </div>
 
-          <article class="benefit-card">
-            <div class="benefit-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-            </div>
-            <h3>Dùng vật liệu sẵn có tại bản</h3>
-            <p>Tủ gốc bằng rơm rạ, trấu mục, cỏ cắt, vỏ cà phê ủ hoai IMO4; trồng băng cỏ đồng mức và cây che bóng chắn gió (mắc ca, muồng đen).</p>
-          </article>
+          <div class="map-frame" id="map-frame">
+            <!-- Sơ đồ hóa bản đồ phân vùng nguy cơ sương muối xã Mường Ảng (độ cao 545m – 1.671m) -->
+            <svg id="svg-map-frost" viewBox="0 0 680 185" aria-label="Bản đồ phân vùng nguy cơ sương muối xã Mường Ảng">
+              <rect width="680" height="185" fill="#EAF4FA"/>
+              <path d="M25 148 L155 48 L275 112 L415 58 L545 128 L655 62 L655 170 L25 170 Z" fill="#9ECBE6"/>
+              <path d="M125 122 Q185 154 245 124 L245 170 L125 170 Z" fill="#1F6FA3"/>
+              <path d="M355 96 Q415 138 475 104 L475 170 L355 170 Z" fill="#1F6FA3"/>
+              <path d="M135 36 L175 72" stroke="#0C4E73" stroke-width="2"/>
+              <text x="112" y="28" fill="#0C4E73" font-size="11" font-weight="800">Núi cao &gt;1.000 m (tới 1.671 m): Sương muối CAO</text>
+              <text x="138" y="156" fill="#fff" font-size="10.5" font-weight="800">Thung lũng / khe trũng: CAO (T12–T1)</text>
+              <text x="455" y="156" fill="#0C4E73" font-size="10.5" font-weight="800">Sườn thoáng / nơi thấp ~545 m</text>
+            </svg>
 
-          <article class="benefit-card">
-            <div class="benefit-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
-            </div>
-            <h3>Tránh sai lầm làm hại cây</h3>
-            <p>Không tỉa cành ngay sau đợt sương muối đầu tiên; không bón phân vô cơ khi đất khô; tái canh cuốn chiếu 2–3 năm vườn già (&gt;40 năm).</p>
-          </article>
-        </div>
+            <!-- Sơ đồ hóa bản đồ phân vùng nguy cơ hạn hán xã Mường Ảng -->
+            <svg id="svg-map-drought" viewBox="0 0 680 185" style="display:none;" aria-label="Bản đồ phân vùng nguy cơ hạn hán xã Mường Ảng">
+              <rect width="680" height="185" fill="#FFF6EA"/>
+              <path d="M25 152 L170 42 L310 106 L455 38 L655 126 L655 170 L25 170 Z" fill="#E89A56"/>
+              <path d="M170 42 L220 78 L140 84 Z" fill="#B83B14"/>
+              <path d="M455 38 L505 78 L420 82 Z" fill="#B83B14"/>
+              <path d="M255 132 Q315 158 375 134 L375 170 L255 170 Z" fill="#FCE5C2"/>
+              <text x="150" y="26" fill="#944006" font-size="11" font-weight="800">Đồi cao, sườn dốc lớn hướng nắng: Hạn hán CAO – RẤT CAO (42% diện tích)</text>
+              <text x="264" y="156" fill="#27160E" font-size="10.5" font-weight="800">Vùng trũng / ven suối: Hạn hán THẤP</text>
+            </svg>
 
-        <div class="region-strip" aria-label="Thông số vùng nguyên liệu cà phê xã Mường Ảng">
-          <div class="region-fact">
-            <strong>86,87 km² • 23 bản</strong>
-            <span>Xã Mường Ảng (TT Mường Ảng, Ẳng Cang, Ẳng Nưa).</span>
+            <p class="map-note" id="map-caption">Bản đồ Sương muối (kế thừa từ PGS.TS. Phạm Anh Tuấn, ĐH Tây Bắc): 25% diện tích xã (~22,1 km²) nguy cơ cao và rất cao, tập trung ở thung lũng hẹp/khe trũng lặng gió và vùng núi cao &gt;1.000 m.</p>
           </div>
-          <div class="region-fact">
-            <strong>1.662,6 ha kinh doanh</strong>
-            <span>Trong 2.112,6 ha toàn xã (150 ha KTCB, 300 ha trồng mới).</span>
+
+          <!-- 3 dạng vi địa hình chia rõ Thấp - Trung bình - Cao -->
+          <div class="topo-grid">
+            <div class="topo-card">
+              <div class="risk-line">
+                <strong>1. Thung lũng hẹp, khe trũng</strong>
+                <span class="badge b-high">Sương muối: CAO</span>
+              </div>
+              <div class="risk-line">
+                <span style="color:var(--muted); font-weight:600;">Gần nguồn nước, giữ ẩm tốt</span>
+                <span class="badge b-low">Hạn hán: THẤP</span>
+              </div>
+              <p>Khí lạnh dồn xuống đáy trũng ban đêm, dễ đọng sương muối (T12–T1).</p>
+              <div class="topo-action"><strong>Ưu tiên:</strong> Che cây non, hun khói nhẹ đầu gió, tưới rửa sương trước khi mặt trời mọc.</div>
+            </div>
+
+            <div class="topo-card">
+              <div class="risk-line">
+                <strong>2. Sườn dốc vừa, đồi thoải</strong>
+                <span class="badge b-mid">Sương muối: TRUNG BÌNH</span>
+              </div>
+              <div class="risk-line">
+                <span style="color:var(--muted); font-weight:600;">Thoát ẩm khá, dễ khô cuối vụ</span>
+                <span class="badge b-mid">Hạn hán: TRUNG BÌNH – CAO</span>
+              </div>
+              <p>Gió lưu thông khá hơn vùng trũng nhưng độ giữ ẩm trung bình vào tháng 3–4.</p>
+              <div class="topo-action"><strong>Ưu tiên:</strong> Tủ gốc cách thân 10–15 cm từ cuối mùa mưa, tỉa cành thông thoáng, che bóng cân đối.</div>
+            </div>
+
+            <div class="topo-card">
+              <div class="risk-line">
+                <strong>3. Đồi cao, sườn dốc lớn</strong>
+                <span class="badge b-low">Sương muối: THẤP (Cao &gt;1.000m)</span>
+              </div>
+              <div class="risk-line">
+                <span style="color:var(--muted); font-weight:600;">Nắng gắt, xa nguồn nước</span>
+                <span class="badge b-high">Hạn hán: CAO – RẤT CAO</span>
+              </div>
+              <p>Đất thoát nước nhanh, dễ trôi màu; hạn hán nặng vào tháng 2–4.</p>
+              <div class="topo-action"><strong>Ưu tiên:</strong> Tủ gốc cách thân 10–15 cm, dày 5–10 cm (chừa cổ rễ), đào rãnh đồng mức, tưới lúc nở hoa – đậu quả.</div>
+            </div>
           </div>
-          <div class="region-fact">
-            <strong>~17.000 tấn (ước tính)</strong>
-            <span>Quả tươi toàn vùng (~3.800 tấn cà phê trấu).</span>
-          </div>
-          <div class="region-fact">
-            <strong>Catimor &rarr; THA1, TN1, TN2</strong>
-            <span>Tái canh cuốn chiếu vườn già bằng giống mới.</span>
-          </div>
+
+          <!-- Chọn bản cụ thể trong 23 thôn, bản -->
+          <div style="font-size:0.88rem; font-weight:800; margin-bottom:7px;">Chạm chọn bản / thôn cụ thể (23 thôn, bản xã Mường Ảng):</div>
+          <div class="village-picker" id="village-picker"></div>
+          <div class="village-result" id="village-result"></div>
+          <p class="map-note">Lưu ý thực địa: Trong cùng một bản có thể xen kẽ trũng, sườn thoải và đồi cao; bà con ưu tiên biện pháp theo đúng thế đất từng vườn và đối chiếu danh sách hành chính mới nhất tại UBND xã.</p>
         </div>
       </div>
     </section>
 
-    <!-- Tra cứu thiên tai & giải pháp -->
-    <section id="tra-cuu">
+    <!-- CẢI TIẾN CẨM NANG IN & NHẬT KÝ 5 CỘT -->
+    <section id="cam-nang">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Tra cứu nhanh trên điện thoại</span>
-          <h2>Tìm đúng thiên tai, đúng cách xử lý</h2>
-          <p>Gõ từ khóa không dấu hoặc chạm nút gợi ý bên dưới để xem tranh minh họa, dấu hiệu và cách làm.</p>
+        <div class="sec-head">
+          <h2>Cải tiến từ Cẩm nang in &amp; Nhật ký theo dõi vườn</h2>
+          <p>Bổ sung đầy đủ phục hồi 5 bước, tái canh cuốn chiếu (THA1, TN1, TN2), lịch 12 tháng và nhật ký 5 cột lưu trên điện thoại.</p>
         </div>
 
-        <div class="lookup-box">
-          <div class="lookup-controls">
-            <div class="search-bar">
-              <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input
-                type="text"
-                id="search-input"
-                placeholder="Gõ từ khóa (vd: suong muoi, gio lao, tu goc, mot, tha1)..."
-                aria-label="Tìm kiếm thiên tai, dấu hiệu và giải pháp"
-                autocomplete="off"
-              />
-              <button type="button" class="btn-clear-search" id="btn-clear-search" aria-label="Xóa từ khóa tìm kiếm">✕ Xóa</button>
-            </div>
+        <div class="panel">
+          <div class="tabs">
+            <button type="button" class="tab active" data-tab="t-steps">3 mốc sương muối &amp; 5 bước phục hồi</button>
+            <button type="button" class="tab" data-tab="t-cal">Lịch 12 tháng</button>
+            <button type="button" class="tab" data-tab="t-log">Nhật ký vườn (5 cột)</button>
+          </div>
 
-            <div class="search-suggestions" aria-label="Từ khóa tìm kiếm phổ biến">
-              <span class="suggest-label">Gợi ý:</span>
-              <button type="button" class="suggest-chip" data-keyword="Sương muối">❄️ Sương muối</button>
-              <button type="button" class="suggest-chip" data-keyword="Hạn hán">☀️ Hạn hán &amp; gió Lào</button>
-              <button type="button" class="suggest-chip" data-keyword="Mưa đá">🌩️ Mưa đá</button>
-              <button type="button" class="suggest-chip" data-keyword="Rửa trôi">🌧️ Rửa trôi đất dốc</button>
-              <button type="button" class="suggest-chip" data-keyword="Tủ gốc">🌾 Tủ gốc IMO4</button>
-              <button type="button" class="suggest-chip" data-keyword="Hun khói">🔥 Hun khói &amp; rửa sương</button>
-              <button type="button" class="suggest-chip" data-keyword="Mọt đục quả">🐛 Mọt đục quả</button>
-              <button type="button" class="suggest-chip" data-keyword="THA1">🌱 Giống THA1</button>
-            </div>
-
-            <div class="search-meta-row">
-              <div class="filter-tabs" role="tablist" aria-label="Lọc theo loại thiên tai">
-                <button type="button" class="filter-btn active" data-category="all">Tất cả (5)</button>
-                <button type="button" class="filter-btn" data-category="suong-muoi">❄️ Sương muối</button>
-                <button type="button" class="filter-btn" data-category="han-han">☀️ Hạn hán</button>
-                <button type="button" class="filter-btn" data-category="mua-da">🌩️ Mưa đá</button>
-                <button type="button" class="filter-btn" data-category="sat-lo">🌧️ Rửa trôi</button>
-                <button type="button" class="filter-btn" data-category="sau-benh">🐛 Sâu bệnh</button>
+          <div class="tab-panel active" id="t-steps">
+            <div class="steps-3">
+              <div class="step-box">
+                <strong>MỐC 1: TRƯỚC ĐÊM</strong>
+                <h4>Chiều tối quang mây, lặng gió</h4>
+                <p>Che cây non/vườn ươm bằng bạt/cỏ khô; ủ trấu hun khói nhẹ ở đầu hướng gió (đảm bảo an toàn lửa).</p>
               </div>
-              <div class="search-status" id="search-status">Đang hiển thị 5/5 chuyên mục</div>
+              <div class="step-box">
+                <strong>MỐC 2: TRONG ĐÊM</strong>
+                <h4>Nửa đêm – rạng sáng</h4>
+                <p>Canh vườn trũng/khe trũng kín gió, giữ lớp che phủ tán và duy trì khói ấm nhẹ nếu cần.</p>
+              </div>
+              <div class="step-box">
+                <strong>MỐC 3: SÁNG SỚM</strong>
+                <h4>Tưới rửa sương trước nắng lên</h4>
+                <p>Rửa lớp sương/băng trước khi mặt trời mọc; tuyệt đối không tưới muộn khi nắng lên gây cháy lá nặng hơn.</p>
+              </div>
+            </div>
+
+            <div class="topo-action" style="background:var(--bg);">
+              <strong>Phục hồi &amp; tái canh cuốn chiếu (từ báo cáo):</strong> (1) Chờ qua hết đợt rét/sương mới tỉa; (2) Cắt cành lá cháy khô hoặc cưa đốn phần chết nếu hại nặng; (3) Xới nhẹ giữa hàng, tủ gốc cách thân 10–15 cm (dày 5–10 cm) và trồng băng cỏ/họ đậu đồng mức; (4) Bón hữu cơ + vô cơ cân đối theo đợt chồi (không bón khi đất quá khô); (5) Nhặt quả khô diệt mọt, tái canh cuốn chiếu 2–3 năm vườn Catimor già bằng <strong>THA1, TN1, TN2</strong> (vườn vàng lá thối rễ: cày phơi nắng và luân canh 1–3 năm tùy mức bệnh).
             </div>
           </div>
 
-          <div class="disaster-grid" id="disaster-grid"></div>
-
-          <!-- Định nghĩa nhanh -->
-          <div class="glossary-bar">
-            <h3>📖 Định nghĩa nhanh &amp; Tránh nhầm lẫn</h3>
-            <div class="glossary-chips" id="glossary-chips">
-              <div class="glossary-item">
-                <strong class="term-title">Arabica Mường Ảng</strong>
-                Ưa nhiệt độ 15–24°C; vùng lõi cao ~600 m, biên độ nhiệt 8,5–11,5°C (tháng 5–9) tạo hương hoa trái – mật ong, cafein ≥1,21%.
-              </div>
-              <div class="glossary-item">
-                <strong class="term-title">Sương muối có làm ngọt cà phê?</strong>
-                Không đúng! Cây cần ≥2 tháng khô hạn + nền nhiệt thấp để phân hóa mầm hoa; sương muối làm đóng băng, cháy lá, chồi và hoa.
-              </div>
-              <div class="glossary-item">
-                <strong class="term-title">Tủ gốc &amp; Ủ vỏ cà phê IMO4</strong>
-                Phủ rơm rạ, trấu mục, cỏ cắt và vỏ cà phê ủ hoai IMO4 quanh gốc để giữ ẩm mùa khô, giữ ấm rễ mùa rét.
-              </div>
-              <div class="glossary-item">
-                <strong class="term-title">Băng cỏ đồng mức</strong>
-                Trồng cỏ guatemala, guinea, paspalum hoặc cây họ đậu ngang sườn dốc giữ nước thấm tại chỗ, chống trôi mùn.
-              </div>
-              <div class="glossary-item">
-                <strong class="term-title">Cây che bóng &amp; Chắn gió</strong>
-                Trồng xen mắc ca, muồng đen giảm rét và nắng gắt; cần tỉa tán giữ ánh sáng tán xạ tránh ẩm rợp gây nấm.
-              </div>
-              <div class="glossary-item">
-                <strong class="term-title">Tái canh cuốn chiếu (THA1, TN1, TN2)</strong>
-                Thay dần vườn Catimor già (&gt;40 năm) trong 2–3 năm bằng THA1, TN1, TN2 để giữ nguồn thu ổn định.
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Phục hồi 5 bước & Lịch 12 tháng + Sổ tay 5 cột -->
-        <div id="phuc-hoi-mua-vu" class="handbook-extra">
-          <div class="handbook-tabs" role="tablist" aria-label="Quy trình phục hồi và Lịch mùa vụ">
-            <button type="button" class="tab-btn active" data-tab="tab-phuc-hoi">🌱 5 bước phục hồi &amp; Tái canh</button>
-            <button type="button" class="tab-btn" data-tab="tab-lich-vu">📅 Lịch 12 tháng &amp; Sổ tay 5 cột</button>
-          </div>
-
-          <div class="tab-panel active" id="tab-phuc-hoi">
-            <p style="color: var(--text-muted); margin-bottom: 14px; font-size: 0.93rem;">
-              <strong>Lưu ý:</strong> Đừng cắt tỉa ngay sau đợt sương muối đầu tiên vì các đợt rét kế tiếp dễ làm cháy chồi non mới nhú. Hãy làm đủ 5 bước:
-            </p>
-            <div class="steps-timeline">
-              <div class="step-card">
-                <span class="step-badge">Bước 1</span>
-                <h4>Chờ qua hết rét mới tỉa</h4>
-                <p>Giữ nguyên lá cháy, theo dõi dự báo; chỉ cắt tỉa khi đã qua hẳn các đợt rét hại và sương muối.</p>
-              </div>
-              <div class="step-card">
-                <span class="step-badge">Bước 2</span>
-                <h4>Cắt tỉa hoặc cưa đốn</h4>
-                <p>Hại nhẹ: cắt cành lá cháy khô. Hư hại nặng: cưa đốn phần chết để cây bật chồi mới khỏe.</p>
-              </div>
-              <div class="step-card">
-                <span class="step-badge">Bước 3</span>
-                <h4>Xới đất &amp; trồng họ đậu</h4>
-                <p>Xới nhẹ giữa hai hàng cho tơi xốp, tủ gốc giữ ẩm và trồng xen cây họ đậu cải tạo đất.</p>
-              </div>
-              <div class="step-card">
-                <span class="step-badge">Bước 4</span>
-                <h4>Bón phân theo đợt chồi</h4>
-                <p>Bón hữu cơ hoai mục và vô cơ cân đối theo từng đợt chồi; không bón khi đất đang quá khô.</p>
-              </div>
-              <div class="step-card">
-                <span class="step-badge">Bước 5</span>
-                <h4>Diệt mọt &amp; Tái canh</h4>
-                <p>Nhặt sạch quả khô diệt mọt đục quả. Vườn Catimor già tái canh cuốn chiếu 2–3 năm bằng THA1, TN1, TN2.</p>
-              </div>
-            </div>
-            <div class="replant-callout">
-              <strong>⚠️ Vườn có bệnh vàng lá thối rễ:</strong> Cày phơi đất mùa nắng và luân canh <strong>1 năm</strong> (&lt;20% cây bệnh), <strong>2 năm</strong> (20%–50%), hoặc <strong>3 năm kèm kiểm tra tuyến trùng</strong> (&gt;50%) trước khi trồng lại.
+          <div class="tab-panel" id="t-cal">
+            <div class="cal-grid">
+              <div class="cal-item"><strong>T10 – T12: Thu hoạch &amp; chuẩn bị</strong>Thu quả chín ≥95%, tạp chất ≤0,5%; ủ vỏ quả làm phân, gom rơm rạ/trấu tủ gốc, đón rét đầu đông.</div>
+              <div class="cal-item"><strong>T1 – T2: Sương muối &amp; phân hóa mầm</strong>Canh vườn trũng, rửa sương trước nắng mọc, tỉa cành sau khi hết rét, nhặt quả khô diệt mọt.</div>
+              <div class="cal-item"><strong>T3 – T4: Hạn hán &amp; nở hoa</strong>Giữ lớp tủ gốc 10–15 cm, đào rãnh đồng mức, tưới tập trung lúc nở hoa – đậu quả, bón Kali.</div>
+              <div class="cal-item"><strong>T5 – T9: Mùa mưa &amp; nuôi quả</strong>Bón phân theo đợt mưa, giữ rãnh thông thoát, trồng mới/trồng dặm và băng cỏ đồng mức.</div>
             </div>
           </div>
 
-          <div class="tab-panel" id="tab-lich-vu">
-            <div class="calendar-grid">
-              <div class="calendar-card">
-                <h4>Tháng 10 – Tháng 12</h4>
-                <div class="stage">Thu hoạch rộ (cao điểm T11–T12); đầu mùa khô &amp; lạnh</div>
-                <p>Hái nhiều đợt (đợt 1 chín 20%–25%, đợt sau cách 15–20 ngày), đạt ≥95% quả chín, tạp chất ≤0,5%; ủ vỏ quả làm phân và chuẩn bị trấu, rơm rạ.</p>
-              </div>
-              <div class="calendar-card">
-                <h4>Tháng 1 – Tháng 2</h4>
-                <div class="stage">Cuối thu hoạch; phân hóa mầm hoa; cao điểm rét &amp; sương muối</div>
-                <p>Theo dõi cảnh báo rét; giữ ẩm tủ gốc, hun khói hoặc rửa sương khi có sương muối; tỉa cành sau khi hết rét; nhặt hết quả khô diệt mọt.</p>
-              </div>
-              <div class="calendar-card">
-                <h4>Tháng 3 – Tháng 4</h4>
-                <div class="stage">Nở hoa &amp; đậu quả non; cao điểm hạn hán, gió Lào &amp; mưa đá</div>
-                <p>Giữ lớp tủ gốc dày; chia sẻ máy bơm hoặc tưới tiết kiệm giúp hoa nở đều; kiểm tra tán cây che bóng chắn gió nóng.</p>
-              </div>
-              <div class="calendar-card">
-                <h4>Tháng 5 – Tháng 9</h4>
-                <div class="stage">Mùa mưa; nuôi quả &amp; tích lũy chất khô (biên độ nhiệt 8,5–11,5°C)</div>
-                <p>Chia đợt bón phân theo mưa và nuôi quả; trồng mới/trồng dặm cà phê, cây che bóng, băng cỏ đồng mức; làm cỏ và phòng sâu bệnh.</p>
-              </div>
-            </div>
-
-            <div class="notebook-header-row">
-              <h4>📝 Sổ tay ghi chép theo dõi vườn 5 cột</h4>
-              <button type="button" class="btn-mini" id="btn-print-notebook">🖨️ In riêng Sổ tay</button>
-            </div>
-
-            <form class="notebook-form" id="notebook-form" aria-label="Thêm dòng ghi chép theo dõi vườn">
-              <input type="text" id="log-date" placeholder="Ngày (vd: 18/01)" required />
-              <select id="log-weather" aria-label="Hiện tượng thời tiết">
-                <option value="Sương muối / rét hại (<13°C)">Sương muối / rét hại</option>
-                <option value="Nắng gắt / gió Lào">Nắng gắt / gió Lào</option>
-                <option value="Mưa đá / dông lốc">Mưa đá / dông lốc</option>
-                <option value="Mưa lớn / rửa trôi">Mưa lớn / rửa trôi</option>
-                <option value="Sâu bệnh / mọt đục quả">Sâu bệnh / mọt quả</option>
+          <div class="tab-panel" id="t-log">
+            <form class="log-form" id="log-form">
+              <input type="text" id="l-date" placeholder="Ngày (vd: 20/12)" required />
+              <select id="l-type" aria-label="Loại thiên tai">
+                <option value="Sương muối (CAO)">Sương muối (CAO)</option>
+                <option value="Hạn hán (CAO)">Hạn hán (CAO)</option>
+                <option value="Sương muối (TRUNG BÌNH)">Sương muối (TRUNG BÌNH)</option>
+                <option value="Hạn hán (TRUNG BÌNH)">Hạn hán (TRUNG BÌNH)</option>
               </select>
-              <input type="text" id="log-symptom" placeholder="Biểu hiện trên cây..." required />
-              <input type="text" id="log-action" placeholder="Biện pháp đã làm..." required />
-              <input type="text" id="log-result" placeholder="Kết quả sau 7 ngày..." />
-              <button type="submit" class="btn-add-log">+ Thêm dòng</button>
+              <input type="text" id="l-sign" placeholder="Biểu hiện (cháy lá, rụng hoa...)" required />
+              <input type="text" id="l-act" placeholder="Đã làm (rửa sương, tủ gốc...)" required />
+              <button type="submit" class="btn-save">+ Lưu</button>
             </form>
-
-            <div class="scroll-hint">↔ Vuốt ngang bảng để xem đủ 5 cột ghi chép</div>
-            <div class="notebook-wrap">
-              <table class="notebook-table">
+            <div class="table-wrap">
+              <table>
                 <thead>
                   <tr>
-                    <th>1. Ngày / tháng</th>
-                    <th>2. Hiện tượng</th>
-                    <th>3. Biểu hiện trên cây</th>
+                    <th>1. Ngày</th>
+                    <th>2. Thiên tai &amp; mức</th>
+                    <th>3. Biểu hiện</th>
                     <th>4. Biện pháp đã làm</th>
-                    <th>5. Kết quả sau 7 ngày</th>
-                    <th style="width: 64px;">Xóa</th>
+                    <th>5. Sau 7 ngày</th>
+                    <th>Xóa</th>
                   </tr>
                 </thead>
-                <tbody id="notebook-tbody"></tbody>
+                <tbody id="log-tbody"></tbody>
               </table>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="cta-section">
-      <div class="container">
-        <div class="cta-banner">
-          <div>
-            <h2>Lưu sẵn trên điện thoại để tra cứu ngay ngoài nương</h2>
-            <p>
-              Lưu trang này thành file PDF hoặc chia sẻ đường dẫn cho người thân, hàng xóm trong bản để cùng phòng chống sương muối và hạn hán.
-            </p>
-            <div class="cta-actions">
-              <button type="button" class="btn btn-white" id="btn-print">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-                In / Lưu bản PDF
-              </button>
-              <button type="button" class="btn btn-outline-white" id="btn-share">
-                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
-                Chia sẻ cho bà con
-              </button>
-            </div>
-          </div>
-
-          <div class="cta-hotline-card">
-            <h4>📢 Mẹo dùng nhanh khi có cảnh báo</h4>
-            <p>• Theo dõi bản tin thời tiết &amp; 5 cấp độ rủi ro thiên tai (QĐ 18/2021/QĐ-TTg; thiên tai kép liên tiếp có thể tăng thêm 1–2 cấp rủi ro).</p>
-            <p>• Chuẩn bị sẵn rơm rạ, trấu mục, vỏ cà phê ủ hoai IMO4 trước tháng 12 để kịp tủ gốc giữ ấm và giữ ẩm.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section id="faq" class="faq-section">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag">Giải đáp thắc mắc</span>
-          <h2>Câu hỏi thường gặp ngoài vườn</h2>
-          <p>Những thắc mắc và hiểu lầm phổ biến nhất của bà con trồng cà phê Arabica tại Mường Ảng.</p>
-        </div>
-
-        <div class="faq-toolbar">
-          <button type="button" class="btn-mini" id="btn-toggle-all-faq">Mở tất cả câu trả lời</button>
-        </div>
-
-        <div class="faq-list">
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>1. Sương muối ban đêm có giúp cà phê Mường Ảng ngọt hơn không?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                <strong>Không đúng.</strong> Cây cà phê chè cần ít nhất <strong>2 tháng khô hạn kèm nền nhiệt thấp</strong> sau thu hoạch để phân hóa mầm hoa; còn hương thơm hoa trái – mật ong là nhờ biên độ nhiệt ngày đêm 8,5–11,5°C từ tháng 5–9. Sương muối kết tinh băng gây đóng băng và cháy đen lá non, chồi non, hoa và quả non.
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>2. Bị sương muối cháy lá lần đầu có nên cắt tỉa cành ngay không?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                <strong>Không nên tỉa ngay.</strong> Tỉa sớm khi cây bật chồi non dễ bị các đợt sương muối tiếp theo làm cháy tiếp, tốn công và làm cây suy yếu. Hãy giữ nguyên phần cháy, chờ qua hẳn nguy cơ rét hại mới cắt tỉa hoặc cưa đốn phục hồi.
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>3. Hun khói và rửa sương sớm cần làm thế nào?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                Khi có cảnh báo sương muối, có thể tưới ẩm nếu chủ động nước, ủ trấu hun khói ở <strong>đầu hướng gió</strong> vào ban đêm và tưới rửa lớp sương trên lá <strong>trước khi nắng lên</strong>. Hiệu quả phụ thuộc hướng gió và nguồn nước thực tế tại vườn.
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>4. Vì sao cuối mùa khô dễ rụng hoa hoặc cháy rễ khi bón phân?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                Hơn <strong>80% rễ tơ</strong> cà phê Arabica nằm ở tầng đất mặt 0–30 cm. Bón phân vô cơ khi đất quá khô dễ làm cháy rễ. Bà con cần tủ gốc dày giữ ẩm trước mùa khô, bổ sung Kali và tưới tiết kiệm cuối mùa khô để hoa nở tập trung; vườn nhân giống/chồi ghép mùa khô tưới 7–10 ngày/lần, thấm sâu tối thiểu 20 cm.
-              </div>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button type="button" class="faq-question" aria-expanded="false">
-              <span>5. Vườn Catimor già (&gt;40 năm) sợ mất thu nhập khi phá bỏ thì làm sao?</span>
-              <span class="faq-icon">+</span>
-            </button>
-            <div class="faq-answer">
-              <div class="faq-answer-inner">
-                Thực hiện <strong>tái canh cuốn chiếu từng phần trong 2–3 năm</strong> bằng giống <strong>THA1, TN1, TN2</strong> để vẫn có thu nhập ổn định. Nếu vườn cũ có bệnh vàng lá thối rễ, cần cày phơi đất mùa nắng và luân canh 1 năm (&lt;20% cây bệnh), 2 năm (20%–50%), hoặc 3 năm kèm kiểm tra tuyến trùng (&gt;50%) trước khi trồng lại.
-              </div>
             </div>
           </div>
         </div>
@@ -2103,758 +549,190 @@
     </section>
   </main>
 
-  <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <div class="footer-brand">Cẩm Nang Thích Ứng Sương Muối &amp; Hạn Hán — Cà Phê Arabica Mường Ảng</div>
-          <p>Tài liệu tra cứu nhanh trên điện thoại cho nông hộ trồng cà phê xã Mường Ảng, tỉnh Điện Biên.</p>
-        </div>
-        <div>
-          <p>© 2026 Cẩm nang kỹ thuật nông nghiệp cộng đồng.</p>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <button type="button" class="back-to-top" id="back-to-top" aria-label="Lên đầu trang">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="18 15 12 9 6 15"/></svg>
-  </button>
-
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    function normalizeVN(str) {
-      return (str || "")
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/đ/g, "d")
-        .replace(/Đ/g, "d");
-    }
-
-    const DISASTERS = [
-      {
-        id: "suong-muoi",
-        category: "suong-muoi",
-        tone: "suong-muoi",
-        emoji: "❄️",
-        title: "Rét hại & Sương muối",
-        season: "Cao điểm: Tháng 12 – Tháng 2",
-        takeaway: "Dưới 5°C ngừng quang hợp, cháy đen lá & chồi non. Ưu tiên tủ gốc giữ ấm, che bóng/chắn gió; chưa tỉa cành ngay khi vừa cháy lá.",
-        caption: "Băng trắng bám mặt lá sáng sớm; dưới 5°C mô non đóng băng.",
-        keywords: "suong muoi ret hai ret dam dong bang lanh gia chay la non choi non 5 do 13 do hun khoi rua suong tu goc rom ra trau muc mac ca che bong",
-        definition: "Rét đậm khi nhiệt độ trung bình ngày 13–15°C; rét hại dưới 13°C. Sương muối tạo lớp băng trắng trên lá lúc sáng sớm. Dưới 5°C cây Arabica ngừng quang hợp.",
-        vulnerable: "Vườn thiếu cây che bóng, thiếu hàng cây chắn gió lạnh; vườn ở vùng trũng, thung lũng lặng gió.",
-        impact: "Đóng băng tế bào mô non gây cháy đen lá non, chồi non, hoa và quả non; có thể chết cây nếu rét kéo dài.",
-        solutions: [
-          "Tủ gốc giữ ấm bằng rơm rạ, trấu mục, cỏ cắt, lá cà phê sau tỉa hoặc vỏ cà phê ủ hoai (IMO4).",
-          "Trồng cây che bóng và đai chắn gió (mắc ca, muồng đen) giảm bức xạ lạnh ban đêm.",
-          "Khẩn cấp: tưới ẩm nếu chủ động nước, hun khói bằng trấu ở đầu hướng gió, rửa sương trước khi nắng lên.",
-          "Chưa cắt tỉa ngay khi vừa bị cháy lá: chờ qua hẳn nguy cơ rét hại mới cắt tỉa phục hồi."
-        ],
-        note: "Lưu ý: Hun khói và rửa sương sớm phụ thuộc vào hướng gió và nguồn nước sẵn có của từng vườn.",
-        svg: `
-          <svg viewBox="0 0 420 190" aria-label="Hình minh họa tác động của rét hại và sương muối lên cây cà phê">
-            <defs>
-              <linearGradient id="frostSky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#C8E6F7"/>
-                <stop offset="100%" stop-color="#EDF7FC"/>
-              </linearGradient>
-            </defs>
-            <rect width="420" height="190" fill="url(#frostSky)"/>
-            <rect x="0" y="150" width="420" height="40" fill="#6E4E37"/>
-            <path d="M115 150 Q205 133 295 150 Z" fill="#D4A359"/>
-            <text x="122" y="173" fill="#FFF7EB" class="svg-md" font-weight="700">Tủ gốc rơm rạ, trấu giữ ấm rễ</text>
-            <rect x="14" y="16" width="88" height="114" rx="12" fill="#FFFFFF" stroke="#0B4F75" stroke-width="1.6"/>
-            <rect x="52" y="30" width="12" height="58" rx="6" fill="#E2EEF5"/>
-            <rect x="52" y="68" width="12" height="20" rx="6" fill="#0B4F75"/>
-            <circle cx="58" cy="95" r="10" fill="#0B4F75"/>
-            <text x="20" y="121" fill="#0B4F75" class="svg-md" font-weight="800">&lt;5°C / &lt;13°C</text>
-            <path d="M205 150 L205 58" stroke="#5A3522" stroke-width="7" stroke-linecap="round"/>
-            <path d="M205 94 Q255 82 308 86" stroke="#5A3522" stroke-width="4.5" fill="none"/>
-            <path d="M205 78 Q158 68 122 76" stroke="#5A3522" stroke-width="4.5" fill="none"/>
-            <path d="M242 84 C236 52 276 48 278 82 Z" fill="#46734B"/>
-            <path d="M266 56 C276 58 279 68 278 82 L263 72 Z" fill="#3B2318"/>
-            <path d="M150 72 C136 44 172 38 178 70 Z" fill="#46734B"/>
-            <path d="M138 56 C144 46 154 44 160 52 L149 68 Z" fill="#3B2318"/>
-            <g fill="#FFFFFF" stroke="#5EB5E0" stroke-width="1">
-              <circle cx="256" cy="64" r="3.5"/><circle cx="268" cy="68" r="3"/>
-              <circle cx="158" cy="54" r="3.5"/><circle cx="315" cy="40" r="4"/><circle cx="348" cy="54" r="3"/>
-            </g>
-            <path d="M342 36 L284 52" stroke="#0B4F75" stroke-width="2" stroke-dasharray="4 3"/>
-            <rect x="256" y="14" width="152" height="48" rx="9" fill="#0B4F75"/>
-            <text x="266" y="34" fill="#FFFFFF" class="svg-md" font-weight="700">Sương muối trắng mặt lá</text>
-            <text x="266" y="51" fill="#D5EEFC" class="svg-md">Cháy đen lá non, chồi non</text>
-            <rect x="106" y="106" width="152" height="26" rx="7" fill="rgba(255,255,255,0.95)" stroke="#0B4F75" stroke-width="1.3"/>
-            <text x="114" y="123" fill="#0B4F75" class="svg-md" font-weight="700">Hun khói đầu hướng gió</text>
-          </svg>
-        `
-      },
-      {
-        id: "han-han",
-        category: "han-han",
-        tone: "han-han",
-        emoji: "☀️",
-        title: "Hạn hán & Gió Lào",
-        season: "Cao điểm: Tháng 3 – Tháng 4",
-        takeaway: "Đất 0–30 cm khô kiệt làm rễ tơ thiếu nước, rụng hoa & trái non. Tủ gốc dày trước mùa khô, tưới tiết kiệm và bổ sung Kali.",
-        caption: "Gió Lào làm khô đất tầng 0–30 cm (nơi chứa >80% rễ tơ).",
-        keywords: "han han gio lao gio phon tay nam nang nong kho kiet tang dat 0 30 cm re to rung hoa rung trai non tuoi tiet kiem kali vuon nhan giong choi ghep",
-        definition: "Mùa khô kéo dài từ tháng 10 đến tháng 4; gió phơn Tây Nam (gió Lào) khô nóng làm đất tầng 0–30 cm khô kiệt đúng lúc cây trổ hoa và nuôi trái non.",
-        vulnerable: "Sườn dốc đứng, đất mặt mỏng dưới 50 cm, xa nguồn nước, không tủ gốc (~1/3 diện tích vùng dễ thiếu nước).",
-        impact: "Hơn 80% rễ tơ ở tầng 0–30 cm thiếu nước gây rụng hoa, giảm đậu quả, rụng trái non và suy kiệt cây.",
-        solutions: [
-          "Tủ gốc kín bằng rơm rạ, cỏ cắt, vỏ cà phê ủ hoai trước mùa khô để giữ ẩm.",
-          "Tưới tiết kiệm cuối mùa khô giúp hoa nở tập trung; không bón phân vô cơ khi đất quá khô.",
-          "Bổ sung Kali tăng sức chịu hạn; điều chỉnh lịch bón phân theo mùa mưa.",
-          "Vườn nhân giống & chồi ghép mùa khô: tưới 7–10 ngày/lần, thấm sâu tối thiểu 20 cm."
-        ],
-        note: "Lưu ý: Cà phê Arabica suy giảm sinh trưởng khi nhiệt độ vượt trên 30°C.",
-        svg: `
-          <svg viewBox="0 0 420 190" aria-label="Hình minh họa hạn hán và gió Lào làm khô tầng đất mặt 0 đến 30 cm">
-            <defs>
-              <linearGradient id="drySky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#FBD59D"/>
-                <stop offset="100%" stop-color="#FFF5E6"/>
-              </linearGradient>
-            </defs>
-            <rect width="420" height="190" fill="url(#drySky)"/>
-            <circle cx="366" cy="40" r="24" fill="#E67E22"/>
-            <circle cx="366" cy="40" r="32" fill="#E67E22" opacity="0.22"/>
-            <path d="M320 38 Q270 30 226 46" stroke="#C0392B" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-            <path d="M312 60 Q262 54 220 68" stroke="#C0392B" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-            <rect x="214" y="12" width="126" height="27" rx="7" fill="#9A4106"/>
-            <text x="224" y="30" fill="#FFFFFF" class="svg-md" font-weight="700">Gió Lào khô nóng</text>
-            <rect x="0" y="128" width="420" height="62" fill="#A66B38"/>
-            <rect x="0" y="128" width="420" height="30" fill="#C48B50"/>
-            <path d="M36 128 L42 142 L34 154 M96 128 L90 144 L98 156 M206 128 L212 145" stroke="#5A3522" stroke-width="2" fill="none"/>
-            <path d="M156 128 L156 168 M156 136 L118 148 M156 140 L196 150 M156 146 L132 158 M156 148 L184 158" stroke="#4D2D18" stroke-width="2.4" fill="none"/>
-            <rect x="214" y="135" width="194" height="44" rx="8" fill="rgba(255,248,238,0.96)" stroke="#9A4106" stroke-width="1.3"/>
-            <text x="224" y="153" fill="#9A4106" class="svg-md" font-weight="800">Tầng 0–30 cm khô kiệt</text>
-            <text x="224" y="170" fill="#5A3522" class="svg-md">&gt;80% rễ tơ thiếu nước</text>
-            <path d="M156 128 L156 52" stroke="#5A3522" stroke-width="6.5" stroke-linecap="round"/>
-            <path d="M156 86 Q116 96 96 112" stroke="#5A3522" stroke-width="4" fill="none"/>
-            <path d="M156 76 Q194 86 212 104" stroke="#5A3522" stroke-width="4" fill="none"/>
-            <path d="M122 95 C106 108 114 122 130 108 Z" fill="#A68B3C"/>
-            <path d="M184 86 C200 96 198 114 181 102 Z" fill="#968136"/>
-            <circle cx="98" cy="122" r="4" fill="#FFFDF8"/><circle cx="114" cy="124" r="4" fill="#7D8C45"/><circle cx="202" cy="123" r="4" fill="#FFFDF8"/>
-            <rect x="14" y="18" width="172" height="44" rx="9" fill="#FFFFFF" stroke="#9A4106" stroke-width="1.4"/>
-            <text x="24" y="37" fill="#9A4106" class="svg-md" font-weight="800">Héo lá, rụng hoa</text>
-            <text x="24" y="53" fill="#5A3522" class="svg-md">Tủ gốc + tưới tiết kiệm</text>
-          </svg>
-        `
-      },
-      {
-        id: "mua-da",
-        category: "mua-da",
-        tone: "mua-da",
-        emoji: "🌩️",
-        title: "Mưa đá & Dông lốc giao mùa",
-        season: "Cao điểm: Tháng 3",
-        takeaway: "Dông lốc và mưa đá đầu tháng 3 làm rụng hoa, gãy cành. Trồng đai cây chắn gió, cắm cọc chống cây non và tỉa gọn cành dập sau mưa.",
-        caption: "Mưa đá và gió giật làm rụng hoa mới nở, gãy cành mang quả.",
-        keywords: "mua da dong loc giao mua thang 3 thoi tiet cuc doan rung hoa gay canh cay chan gio chong do goi goc dong booc do",
-        definition: "Nắng hạn xen rét đột ngột kèm mưa đá và dông lốc đầu tháng 3 đúng lúc cây cà phê nở hoa.",
-        vulnerable: "Vườn trồng thuần trên đồi trống, thiếu tầng cây che bóng và hàng cây chắn gió.",
-        impact: "Làm rụng sạch hoa chớm nở, dập lá non, gãy cành mang quả và cạn nước khe suối.",
-        solutions: [
-          "Trồng đai cây chắn gió và cây che bóng giảm sức gió và va đập mưa đá.",
-          "Cắm cọc chống đỡ cho cây mới trồng, chồi ghép còn yếu.",
-          "Sau mưa đá: cắt gọn cành gãy dập, thu gom tàn dư thực vật.",
-          "Vệ sinh vết thương và phun thuốc gốc đồng phòng nấm thối cành."
-        ],
-        note: "Lưu ý: Khi nắng hạn, rét và mưa đá nối tiếp, cấp độ rủi ro thiên tai có thể tăng thêm 1–2 cấp (theo QĐ 18/2021/QĐ-TTg).",
-        svg: `
-          <svg viewBox="0 0 420 190" aria-label="Hình minh họa mưa đá và dông lốc làm rụng hoa, gãy cành cà phê">
-            <defs>
-              <linearGradient id="stormSky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#C6C3E6"/>
-                <stop offset="100%" stop-color="#F1F0FB"/>
-              </linearGradient>
-            </defs>
-            <rect width="420" height="190" fill="url(#stormSky)"/>
-            <path d="M56 44 C56 26 84 20 98 30 C112 16 146 18 156 34 C174 34 182 54 166 62 L64 62 C48 60 46 46 56 44Z" fill="#5D5696"/>
-            <path d="M126 62 L114 82 L126 82 L116 102" stroke="#F5B041" stroke-width="3" fill="none" stroke-linecap="round"/>
-            <g fill="#FFFFFF" stroke="#3B318F" stroke-width="1.3">
-              <circle cx="88" cy="78" r="5"/><circle cx="148" cy="72" r="5.5"/><circle cx="188" cy="86" r="4.5"/>
-              <circle cx="222" cy="64" r="5"/><circle cx="264" cy="80" r="5.5"/><circle cx="298" cy="68" r="4.5"/>
-            </g>
-            <path d="M188 38 Q242 26 286 44" stroke="#3B318F" stroke-width="2.2" fill="none" stroke-dasharray="5 4"/>
-            <rect x="0" y="150" width="420" height="40" fill="#5E4638"/>
-            <path d="M204 150 L204 74" stroke="#4D2D18" stroke-width="7" stroke-linecap="round"/>
-            <path d="M204 100 L160 94 L138 116" stroke="#4D2D18" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-            <path d="M204 92 Q248 84 276 94" stroke="#4D2D18" stroke-width="4.5" fill="none"/>
-            <path d="M164 92 C158 70 186 68 186 92 Z" fill="#3E6E44"/>
-            <path d="M234 88 C236 64 264 66 258 88 Z" fill="#3E6E44"/>
-            <circle cx="136" cy="146" r="4" fill="#FFFFFF"/><circle cx="154" cy="148" r="4" fill="#FFFFFF"/><circle cx="172" cy="146" r="4" fill="#FFFFFF"/><circle cx="246" cy="148" r="4" fill="#FFFFFF"/>
-            <path d="M368 150 L368 72" stroke="#3F2A1D" stroke-width="5"/>
-            <ellipse cx="368" cy="60" rx="28" ry="34" fill="#2A5330"/>
-            <rect x="266" y="102" width="142" height="42" rx="8" fill="#2A5330"/>
-            <text x="276" y="120" fill="#FFFFFF" class="svg-md" font-weight="700">Đai cây chắn gió</text>
-            <text x="276" y="136" fill="#D5EED9" class="svg-md">Giảm gãy cành, rụng hoa</text>
-            <rect x="14" y="110" width="146" height="32" rx="8" fill="#3B318F"/>
-            <text x="24" y="130" fill="#FFFFFF" class="svg-md" font-weight="700">Rụng hoa, gãy cành</text>
-          </svg>
-        `
-      },
-      {
-        id: "sat-lo",
-        category: "sat-lo",
-        tone: "sat-lo",
-        emoji: "🌧️",
-        title: "Mưa lớn, Rửa trôi & Sạt lở đất dốc",
-        season: "Cao điểm: Tháng 5 – Tháng 9",
-        takeaway: "Mưa lớn trên sườn dốc dễ cuốn trôi đất mùn. Trồng băng cỏ đồng mức, đào rãnh thoát nước ngang và không xới đất trắng giữa mùa mưa.",
-        caption: "Băng cỏ đồng mức chặn dòng chảy tràn, giữ mùn và nước thấm sâu.",
-        keywords: "mua lon sat lo rua troi dat doc thoi re un nuoc dong muc co guatemala guinea paspalum ho dau ranh thoat nuoc",
-        definition: "Mưa tập trung mùa hè (1.300–2.000 mm/năm) trên sườn dốc dễ làm trôi lớp đất mùn mặt và phân bón.",
-        vulnerable: "Nương dốc đứng, đất tầng mỏng, thiếu lớp phủ hoặc xới đất trắng sạch cỏ.",
-        impact: "Mất mùn dinh dưỡng, hở rễ, sạt lở đất dốc hoặc úng thối rễ ở chân đồi.",
-        solutions: [
-          "Trồng băng cỏ đồng mức (guatemala, guinea, paspalum) hoặc cây họ đậu ngang sườn dốc.",
-          "Cắt thân lá băng cỏ định kỳ làm lớp tủ gốc giữ ẩm, che phủ đất.",
-          "Làm rãnh thoát nước ngang đồng mức; tránh xới đất trắng khi mưa lớn.",
-          "Chia đợt bón phân theo mưa và giai đoạn nuôi quả (tháng 5–9)."
-        ],
-        note: "Lưu ý: Đất vùng lõi Mường Ảng có tỷ lệ cát mịn 33,36%, dễ bị rửa trôi nếu thiếu lớp phủ.",
-        svg: `
-          <svg viewBox="0 0 420 190" aria-label="Hình minh họa mưa lớn rửa trôi đất dốc và băng cỏ đồng mức bảo vệ cây cà phê">
-            <defs>
-              <linearGradient id="rainSky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#BCE0D9"/>
-                <stop offset="100%" stop-color="#ECF6F4"/>
-              </linearGradient>
-            </defs>
-            <rect width="420" height="190" fill="url(#rainSky)"/>
-            <g stroke="#11524B" stroke-width="1.6" stroke-linecap="round" opacity="0.65">
-              <line x1="60" y1="14" x2="48" y2="38"/><line x1="120" y1="18" x2="108" y2="42"/>
-              <line x1="186" y1="10" x2="174" y2="34"/><line x1="252" y1="20" x2="240" y2="44"/>
-              <line x1="320" y1="12" x2="308" y2="36"/><line x1="378" y1="22" x2="366" y2="46"/>
-            </g>
-            <path d="M0 58 L420 162 L420 190 L0 190 Z" fill="#8C5D3C"/>
-            <path d="M0 58 L420 162 L420 172 L0 72 Z" fill="#633F26"/>
-            <path d="M22 68 L112 90" stroke="#1E7D72" stroke-width="3.5" stroke-dasharray="6 4"/>
-            <rect x="14" y="16" width="156" height="34" rx="8" fill="#11524B"/>
-            <text x="23" y="37" fill="#FFFFFF" class="svg-md" font-weight="700">Dòng chảy rửa trôi mùn</text>
-            <g transform="translate(154,64)">
-              <path d="M0 40 L0 6" stroke="#4D2D18" stroke-width="5"/>
-              <ellipse cx="-10" cy="14" rx="12" ry="7" fill="#2A5330"/>
-              <ellipse cx="11" cy="16" rx="12" ry="7" fill="#3B6E41"/>
-              <circle cx="4" cy="20" r="3.5" fill="#9B2322"/>
-            </g>
-            <g transform="translate(274,92)">
-              <path d="M0 40 L0 6" stroke="#4D2D18" stroke-width="5"/>
-              <ellipse cx="-10" cy="14" rx="12" ry="7" fill="#2A5330"/>
-              <ellipse cx="11" cy="16" rx="12" ry="7" fill="#3B6E41"/>
-              <circle cx="-4" cy="22" r="3.5" fill="#9B2322"/>
-            </g>
-            <path d="M188 106 Q204 86 218 110 Q230 90 244 118 Z" fill="#2D7A3E"/>
-            <path d="M312 136 Q328 116 342 140 Q354 120 368 148 Z" fill="#2D7A3E"/>
-            <rect x="196" y="38" width="212" height="44" rx="9" fill="#FFFFFF" stroke="#11524B" stroke-width="1.4"/>
-            <text x="206" y="57" fill="#11524B" class="svg-md" font-weight="800">Băng cỏ &amp; rãnh đồng mức</text>
-            <text x="206" y="73" fill="#4D2D18" class="svg-md">Giữ đất, nước thấm sâu tại chỗ</text>
-          </svg>
-        `
-      },
-      {
-        id: "sau-benh",
-        category: "sau-benh",
-        tone: "sau-benh",
-        emoji: "🐛",
-        title: "Sâu bệnh & Vườn già cỗi",
-        season: "Phát sinh: Sau rét & cuối mùa khô",
-        takeaway: "Nhặt sạch quả khô diệt mọt đục quả; tỉa tán cây che bóng tránh ẩm rợp; tái canh cuốn chiếu 2–3 năm vườn Catimor già bằng THA1, TN1, TN2.",
-        caption: "Quả khô sót lại nuôi mọt; vườn bệnh vàng lá thối rễ cần luân canh trước khi trồng lại.",
-        keywords: "sau benh mot duc qua qua kho vang la thoi re tuyen trung gi sat than thu phoi dat luan canh tai canh catimor gia coi tha1 tn1 tn2",
-        definition: "Cây suy sau rét/hạn hoặc vườn Catimor già (&gt;40 năm) dễ phát sinh mọt đục quả, nấm bệnh (gỉ sắt, thán thư) và vàng lá thối rễ do tuyến trùng.",
-        vulnerable: "Vườn để sót quả khô; vườn Catimor lâu năm già cỗi; vườn ẩm rợp do cây che bóng không tỉa tán.",
-        impact: "Giảm chất lượng hạt Chỉ dẫn địa lý Mường Ảng; cây chết dần nếu trồng lại ngay trên đất bệnh.",
-        solutions: [
-          "Nhặt sạch toàn bộ quả khô sót lại sau thu hoạch và cuối mùa khô để cắt vòng đời mọt đục quả.",
-          "Tỉa tán cây che bóng hợp lý để có ánh sáng tán xạ, tránh ẩm rợp.",
-          "Tái canh cuốn chiếu 2–3 năm vườn Catimor già bằng giống THA1, TN1, TN2.",
-          "Vàng lá thối rễ: cày phơi đất mùa nắng, luân canh 1 năm (&lt;20% bệnh), 2 năm (20–50%), hoặc 3 năm + kiểm tra tuyến trùng (&gt;50%)."
-        ],
-        note: "Lưu ý: Ủ hoai kỹ vỏ quả cà phê (có thể dùng IMO4) trước khi đem tủ gốc.",
-        svg: `
-          <svg viewBox="0 0 420 190" aria-label="Hình minh họa mọt đục quả khô, đốm bệnh trên lá và vàng lá thối rễ cà phê">
-            <rect width="420" height="190" fill="#FBF0EE"/>
-            <rect x="14" y="14" width="190" height="162" rx="12" fill="#FFFFFF" stroke="#ECC1B9" stroke-width="1.5"/>
-            <text x="24" y="36" fill="#8F2220" class="svg-md" font-weight="800">1. Mọt đục quả &amp; Đốm lá</text>
-            <path d="M40 96 C42 54 110 48 114 92 C88 106 56 106 40 96Z" fill="#5D8753"/>
-            <circle cx="68" cy="76" r="5" fill="#D9822B"/><circle cx="84" cy="84" r="6" fill="#C96424"/><circle cx="92" cy="70" r="4" fill="#D9822B"/>
-            <circle cx="152" cy="84" r="18" fill="#3B2318"/>
-            <circle cx="156" cy="82" r="4.5" fill="#0F0906" stroke="#E8B4A8" stroke-width="1"/>
-            <text x="24" y="133" fill="#5A3522" class="svg-md" font-weight="600">• Quả khô sót nuôi mọt</text>
-            <text x="24" y="152" fill="#2A5330" class="svg-md" font-weight="700">✔ Nhặt sạch quả khô diệt mọt</text>
-            <rect x="214" y="14" width="192" height="162" rx="12" fill="#FFFFFF" stroke="#ECC1B9" stroke-width="1.5"/>
-            <text x="224" y="36" fill="#8F2220" class="svg-md" font-weight="800">2. Vàng lá thối rễ</text>
-            <rect x="226" y="102" width="168" height="24" rx="4" fill="#A67449"/>
-            <path d="M310 102 L310 58" stroke="#5A3522" stroke-width="5"/>
-            <path d="M310 102 L292 118 M310 104 L326 119" stroke="#2D1D14" stroke-width="2.5"/>
-            <ellipse cx="294" cy="72" rx="16" ry="9" fill="#D4B038"/><ellipse cx="326" cy="74" rx="16" ry="9" fill="#C49A2C"/>
-            <text x="224" y="144" fill="#5A3522" class="svg-md" font-weight="600">• Luân canh 1–3 năm theo mức</text>
-            <text x="224" y="162" fill="#2A5330" class="svg-md" font-weight="700">✔ Tái canh THA1, TN1, TN2</text>
-          </svg>
-        `
-      }
-    ];
-
-    const gridEl = document.getElementById("disaster-grid");
-    const searchInput = document.getElementById("search-input");
-    const clearBtn = document.getElementById("btn-clear-search");
-    const searchStatus = document.getElementById("search-status");
-    const filterBtns = document.querySelectorAll(".filter-btn");
-    const suggestChips = document.querySelectorAll(".suggest-chip");
-    const glossaryItems = document.querySelectorAll("#glossary-chips .glossary-item");
+    const norm = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
     const toastEl = document.getElementById("toast");
-
-    let activeCategory = "all";
-    let activeSpeakBtn = null;
-
-    function showToast(message) {
-      toastEl.textContent = message;
+    const showToast = (msg) => {
+      toastEl.textContent = msg;
       toastEl.classList.add("show");
-      clearTimeout(showToast.timer);
-      showToast.timer = setTimeout(() => toastEl.classList.remove("show"), 3200);
-    }
+      clearTimeout(showToast.t);
+      showToast.t = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    };
 
-    function stopSpeech() {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      if (activeSpeakBtn) {
-        activeSpeakBtn.classList.remove("speaking");
-        activeSpeakBtn.innerHTML = "🔊 Nghe đọc";
-        activeSpeakBtn = null;
-      }
-    }
+    // Lọc & tìm kiếm 2 thiên tai
+    const chips = document.querySelectorAll(".chip");
+    const qInput = document.getElementById("q-hazard");
+    const cards = document.querySelectorAll(".hazard-card");
+    let activeH = "all";
 
-    function speakText(item, btn) {
-      if (!("speechSynthesis" in window)) {
-        showToast("Trình duyệt chưa hỗ trợ đọc giọng nói.");
-        return;
-      }
-      if (activeSpeakBtn === btn) {
-        stopSpeech();
-        return;
-      }
-      stopSpeech();
-
-      const voices = window.speechSynthesis.getVoices();
-      const viVoice = voices.find((v) => v.lang && v.lang.toLowerCase().includes("vi"));
-      const textToRead = `${item.title}. ${item.season}. Tóm tắt: ${item.takeaway}. Dấu hiệu: ${item.definition}. Vườn dễ bị hại: ${item.vulnerable}. Tác động: ${item.impact}. Giải pháp: ${item.solutions.join(". ")}.`;
-      const utterance = new SpeechSynthesisUtterance(textToRead);
-      utterance.lang = "vi-VN";
-      if (viVoice) utterance.voice = viVoice;
-      utterance.rate = 0.95;
-
-      btn.classList.add("speaking");
-      btn.innerHTML = "⏹️ Dừng";
-      activeSpeakBtn = btn;
-
-      utterance.onend = () => stopSpeech();
-      utterance.onerror = () => {
-        stopSpeech();
-        showToast("Máy chưa có giọng đọc tiếng Việt. Bà con bấm 'Chữ lớn' để đọc dễ hơn.");
-      };
-
-      window.speechSynthesis.speak(utterance);
-    }
-
-    function escapeHtml(str) {
-      return (str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function highlightMatch(text, rawQuery) {
-      const q = normalizeVN(rawQuery).trim();
-      if (!q) return escapeHtml(text);
-
-      const tokens = q.split(/\s+/).filter((t) => t.length >= 2);
-      if (tokens.length === 0) return escapeHtml(text);
-
-      const normChars = [];
-      const origIndexMap = [];
-      for (let i = 0; i < text.length; i++) {
-        const chNorm = normalizeVN(text[i]);
-        for (let k = 0; k < chNorm.length; k++) {
-          normChars.push(chNorm[k]);
-          origIndexMap.push(i);
-        }
-      }
-      const normText = normChars.join("");
-      const ranges = [];
-
-      tokens.forEach((tok) => {
-        let start = 0;
-        while (start < normText.length) {
-          const idx = normText.indexOf(tok, start);
-          if (idx === -1) break;
-          ranges.push([origIndexMap[idx], origIndexMap[idx + tok.length - 1] + 1]);
-          start = idx + tok.length;
-        }
-      });
-
-      if (ranges.length === 0) return escapeHtml(text);
-
-      ranges.sort((a, b) => a[0] - b[0]);
-      const merged = [ranges[0]];
-      for (let i = 1; i < ranges.length; i++) {
-        const last = merged[merged.length - 1];
-        if (ranges[i][0] <= last[1]) last[1] = Math.max(last[1], ranges[i][1]);
-        else merged.push(ranges[i]);
-      }
-
-      let out = "";
-      let cursor = 0;
-      merged.forEach(([s, e]) => {
-        out += escapeHtml(text.slice(cursor, s)) + `<mark class="hl">${escapeHtml(text.slice(s, e))}</mark>`;
-        cursor = e;
-      });
-      out += escapeHtml(text.slice(cursor));
-      return out;
-    }
-
-    function matchesQuery(haystackNorm, queryNorm) {
-      if (!queryNorm) return true;
-      if (haystackNorm.includes(queryNorm)) return true;
-      const words = queryNorm.split(/\s+/).filter(Boolean);
-      return words.every((w) => haystackNorm.includes(w));
-    }
-
-    function updateGlossaryHighlights(rawQuery) {
-      const qNorm = normalizeVN(rawQuery).trim();
-      glossaryItems.forEach((el) => {
-        if (!qNorm) {
-          el.classList.remove("dimmed", "matched");
-          return;
-        }
-        const isHit = matchesQuery(normalizeVN(el.textContent), qNorm);
-        el.classList.toggle("matched", isHit);
-        el.classList.toggle("dimmed", !isHit);
+    function filterHazards() {
+      const q = norm(qInput.value.trim());
+      cards.forEach((c) => {
+        const matchCat = activeH === "all" || c.dataset.h === activeH;
+        const matchQ = !q || norm(c.textContent).includes(q);
+        c.style.display = matchCat && matchQ ? "" : "none";
       });
     }
 
-    function renderDisasters() {
-      const rawQuery = searchInput.value.trim();
-      const queryNorm = normalizeVN(rawQuery);
-      stopSpeech();
+    chips.forEach((btn) => btn.addEventListener("click", () => {
+      chips.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeH = btn.dataset.h;
+      filterHazards();
+    }));
+    qInput.addEventListener("input", filterHazards);
 
-      clearBtn.classList.toggle("visible", rawQuery.length > 0);
-      updateGlossaryHighlights(rawQuery);
-
-      const filtered = DISASTERS.filter((item) => {
-        const matchCat = activeCategory === "all" || item.category === activeCategory;
-        if (!matchCat) return false;
-        if (!queryNorm) return true;
-
-        const haystackNorm = normalizeVN([
-          item.title, item.season, item.takeaway, item.definition,
-          item.vulnerable, item.impact, item.note, item.keywords, ...item.solutions
-        ].join(" "));
-
-        return matchesQuery(haystackNorm, queryNorm);
-      });
-
-      gridEl.innerHTML = "";
-      searchStatus.textContent = rawQuery
-        ? `Tìm thấy ${filtered.length}/${DISASTERS.length} chuyên mục khớp "${rawQuery}"`
-        : `Đang hiển thị ${filtered.length}/${DISASTERS.length} chuyên mục`;
-
-      if (filtered.length === 0) {
-        gridEl.innerHTML = `
-          <div class="empty-state">
-            <p style="font-size: 1.04rem; font-weight: 800; color: var(--coffee-espresso); margin-bottom: 6px;">Không tìm thấy nội dung khớp "${escapeHtml(rawQuery)}"</p>
-            <p>Hãy bấm <strong>✕ Xóa</strong> hoặc chạm vào nút gợi ý phía trên.</p>
-          </div>
-        `;
-        return;
-      }
-
-      filtered.forEach((item) => {
-        const card = document.createElement("article");
-        card.className = "disaster-card";
-        card.dataset.tone = item.tone;
-        card.id = `card-${item.id}`;
-
-        const solutionsHtml = item.solutions.map((s) => `<li>${highlightMatch(s, rawQuery)}</li>`).join("");
-
-        card.innerHTML = `
-          <div class="disaster-top">
-            <div class="disaster-title-wrap">
-              <div class="disaster-emoji" aria-hidden="true">${item.emoji}</div>
-              <div>
-                <h3>${highlightMatch(item.title, rawQuery)}</h3>
-                <div class="disaster-season">${highlightMatch(item.season, rawQuery)}</div>
-              </div>
-            </div>
-            <button type="button" class="btn-speak" aria-label="Nghe đọc hướng dẫn ${item.title}">🔊 Nghe đọc</button>
-          </div>
-
-          <div class="disaster-visual">
-            ${item.svg}
-            <div class="visual-caption">${item.caption}</div>
-          </div>
-
-          <div class="quick-takeaway">
-            <strong>📌 Ý chính cần nhớ:</strong> ${highlightMatch(item.takeaway, rawQuery)}
-          </div>
-
-          <div class="info-block">
-            <strong class="block-label">Ngưỡng khí tượng &amp; Dấu hiệu</strong>
-            <p>${highlightMatch(item.definition, rawQuery)}</p>
-          </div>
-
-          <div class="info-block">
-            <strong class="block-label">Vườn dễ bị hại &amp; Tác động</strong>
-            <p><strong>Dễ bị hại:</strong> ${highlightMatch(item.vulnerable, rawQuery)}</p>
-            <p style="margin-top: 4px;"><strong>Tác động:</strong> ${highlightMatch(item.impact, rawQuery)}</p>
-          </div>
-
-          <div class="info-block solution">
-            <strong class="block-label">Cách xử lý bằng vật liệu tại chỗ</strong>
-            <ul>${solutionsHtml}</ul>
-          </div>
-
-          <div class="info-note">${highlightMatch(item.note, rawQuery)}</div>
-        `;
-
-        card.querySelector(".btn-speak").addEventListener("click", (e) => speakText(item, e.currentTarget));
-        gridEl.appendChild(card);
-      });
-    }
-
-    filterBtns.forEach((btn) => {
+    // Đọc nhanh bằng giọng nói nếu trình duyệt hỗ trợ
+    document.querySelectorAll("[data-speak]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        filterBtns.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        activeCategory = btn.dataset.category;
-        renderDisasters();
+        if (!("speechSynthesis" in window)) return showToast("Trình duyệt không hỗ trợ đọc giọng nói.");
+        window.speechSynthesis.cancel();
+        const card = btn.closest(".hazard-card");
+        const u = new SpeechSynthesisUtterance(card.querySelector(".intro-brief").textContent);
+        u.lang = "vi-VN";
+        window.speechSynthesis.speak(u);
       });
     });
 
-    searchInput.addEventListener("input", () => {
-      if (searchInput.value.trim().length > 0 && activeCategory !== "all") {
-        activeCategory = "all";
-        filterBtns.forEach((b) => b.classList.toggle("active", b.dataset.category === "all"));
-      }
-      renderDisasters();
-    });
-
-    clearBtn.addEventListener("click", () => {
-      searchInput.value = "";
-      renderDisasters();
-      searchInput.focus();
-    });
-
-    suggestChips.forEach((chip) => {
-      chip.addEventListener("click", () => {
-        searchInput.value = chip.dataset.keyword;
-        activeCategory = "all";
-        filterBtns.forEach((b) => b.classList.toggle("active", b.dataset.category === "all"));
-        renderDisasters();
-      });
-    });
-
-    document.querySelectorAll(".quick-alert-item").forEach((el) => {
-      const jumpHandler = () => {
-        const cat = el.dataset.jump;
-        activeCategory = cat;
-        searchInput.value = "";
-        filterBtns.forEach((b) => b.classList.toggle("active", b.dataset.category === cat));
-        renderDisasters();
-        document.getElementById("tra-cuu").scrollIntoView({ behavior: "smooth", block: "start" });
-      };
-      el.addEventListener("click", jumpHandler);
-      el.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          jumpHandler();
-        }
-      });
-    });
-
-    document.querySelectorAll(".tab-btn").forEach((btn) => {
+    // Chuyển đổi bản đồ sương muối / hạn hán
+    const svgFrost = document.getElementById("svg-map-frost");
+    const svgDrought = document.getElementById("svg-map-drought");
+    const mapCap = document.getElementById("map-caption");
+    document.querySelectorAll("[data-map]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        document.querySelectorAll("[data-map]").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).classList.add("active");
+        const isFrost = btn.dataset.map === "frost";
+        svgFrost.style.display = isFrost ? "" : "none";
+        svgDrought.style.display = isFrost ? "none" : "";
+        mapCap.textContent = isFrost
+          ? "Bản đồ Sương muối (kế thừa từ PGS.TS. Phạm Anh Tuấn, ĐH Tây Bắc): 25% diện tích xã (~22,1 km²) nguy cơ cao và rất cao, tập trung ở thung lũng hẹp/khe trũng lặng gió và vùng núi cao >1.000 m."
+          : "Bản đồ Hạn hán (kế thừa từ PGS.TS. Phạm Anh Tuấn, ĐH Tây Bắc): 42% diện tích xã nguy cơ cao và rất cao (T2–T4), tập trung trên đồi cao, sườn dốc lớn hướng nắng, đất thoát nước nhanh.";
       });
     });
 
-    const NOTEBOOK_STORAGE_KEY = "muong_ang_arabica_logs_v1";
-    const DEFAULT_LOGS = [
-      {
-        date: "15/01 (Mẫu)",
-        weather: "Sương muối / rét hại (<13°C)",
-        symptom: "Cháy nhẹ đầu lá non",
-        action: "Tủ gốc rơm rạ + rửa sương 5h30 sáng",
-        result: "Lá không cháy lan, chồi ổn định",
-        isSample: true
-      },
-      {
-        date: "22/03 (Mẫu)",
-        weather: "Nắng gắt / gió Lào",
-        symptom: "Héo lá, đất mặt khô kiệt",
-        action: "Tưới tiết kiệm + kiểm tra lớp tủ gốc",
-        result: "Hoa nở đều, giữ ẩm tầng 0–30 cm",
-        isSample: true
-      }
+    // 23 thôn, bản chia theo mức độ ảnh hưởng Thấp - Trung bình - Cao
+    const VILLAGES = [
+      // Nhóm trũng / vùng thấp (Sương muối CAO, Hạn hán THẤP)
+      { name: "Thôn Bình Minh", topo: "Thung lũng / vùng thấp", frost: "Cao", drought: "Thấp", tip: "Ưu tiên phòng sương muối T12–T1 (che cây non, rửa sương trước nắng mọc)." },
+      { name: "Thôn Hoà Bình", topo: "Thung lũng / vùng thấp", frost: "Cao", drought: "Thấp", tip: "Chú ý đêm lặng gió, quang mây; giữ lớp tủ gốc thoáng cổ rễ." },
+      { name: "Thôn Đoàn Kết", topo: "Thung lũng / vùng thấp", frost: "Cao", drought: "Thấp", tip: "Canh sương đêm ở khe trũng; tưới rửa sương trước khi mặt trời mọc." },
+      { name: "Thôn Thắng Lợi", topo: "Thung lũng / vùng thấp", frost: "Cao", drought: "Thấp", tip: "Che chắn cây non/vườn ươm trước tối khi có cảnh báo rét." },
+      { name: "Thôn 5", topo: "Thung lũng / vùng thấp", frost: "Cao", drought: "Thấp", tip: "Theo dõi sương đọng sớm; hun khói nhẹ đầu gió nếu cần." },
+      { name: "Thôn 6", topo: "Thung lũng / vùng thấp", frost: "Cao", drought: "Thấp", tip: "Ưu tiên chống sương muối T12–T1; giữ ẩm nền đất hợp lý." },
+      { name: "Thôn Tiền Phong", topo: "Thung lũng / vùng thấp", frost: "Cao", drought: "Thấp", tip: "Ưu tiên chống sương muối đêm lạnh; chờ hết rét mới tỉa cành." },
+      { name: "Thôn Thống Nhất", topo: "Thung lũng / vùng thấp", frost: "Cao", drought: "Thấp", tip: "Ưu tiên chống sương muối T12–T1; tưới rửa sương sớm." },
+      { name: "Bản Na Luông", topo: "Thung lũng / khe trũng", frost: "Cao", drought: "Thấp", tip: "Vùng trũng dễ đọng sương lạnh ban đêm; phòng sương muối trước." },
+      { name: "Bản Sáng (Hón Sáng)", topo: "Thung lũng / khe trũng", frost: "Cao", drought: "Thấp", tip: "Dễ đọng sương muối ở khu trũng; gần nguồn nước hơn đồi cao." },
+      { name: "Bản Bó Mạy", topo: "Thung lũng / khe trũng", frost: "Cao", drought: "Thấp", tip: "Chú ý sương muối đêm quang mây; rửa sương trước mặt trời mọc." },
+      { name: "Bản Củ (Co Củ)", topo: "Thung lũng / khe trũng", frost: "Cao", drought: "Thấp", tip: "Ưu tiên chống sương muối T12–T1; tủ gốc cách thân 10–15 cm." },
+      { name: "Bản Noong Hang", topo: "Thung lũng / khe trũng", frost: "Cao", drought: "Thấp", tip: "Dễ tích tụ khí lạnh ban đêm; che cây non và rửa sương sớm." },
+      // Nhóm sườn dốc vừa / đồi thoải (Sương muối TRUNG BÌNH, Hạn hán TRUNG BÌNH – CAO)
+      { name: "Bản Bánh (Cói Bánh)", topo: "Sườn dốc vừa / đồi thoải", frost: "Trung bình", drought: "Trung bình", tip: "Tủ gốc cách thân 10–15 cm từ cuối mùa mưa; phòng cả rét và khô cuối vụ." },
+      { name: "Bản Huổi Sứa", topo: "Sườn dốc vừa / đồi thoải", frost: "Trung bình", drought: "Trung bình", tip: "Tỉa cành thông thoáng, che bóng cân đối và giữ lớp tủ gốc." },
+      { name: "Bản Hua Nguống", topo: "Sườn dốc vừa / đồi thoải", frost: "Trung bình", drought: "Trung bình", tip: "Bón Kali cân đối; giữ độ ẩm đất giai đoạn chuyển mùa." },
+      { name: "Bản Co En", topo: "Sườn dốc vừa / đồi thoải", frost: "Trung bình", drought: "Trung bình", tip: "Kết hợp giữ ẩm cuối mùa mưa và theo dõi đêm rét quang mây." },
+      { name: "Bản Mánh Đanh", topo: "Sườn dốc vừa / đồi cao", frost: "Trung bình", drought: "Cao", tip: "Chú ý khô hạn T2–T4 trên sườn dốc; tủ gốc dày 5–10 cm, cách thân 10–15 cm." },
+      { name: "Bản Tin Tốc", topo: "Sườn dốc / đồi cao", frost: "Trung bình", drought: "Cao", tip: "Ưu tiên giữ ẩm mùa khô (T2–T4) và đào rãnh đồng mức chống xói mòn." },
+      // Nhóm đồi cao, sườn dốc lớn (Hạn hán CAO – RẤT CAO; Sương muối THẤP hoặc CAO ở >1.000m)
+      { name: "Bản Tát Hẹ", topo: "Đồi cao, sườn dốc lớn", frost: "Thấp", drought: "Cao", tip: "Ưu tiên chống hạn hán T2–T4: tủ gốc 10–15 cm, rãnh đồng mức, tưới lúc nở hoa." },
+      { name: "Bản Pú Cai", topo: "Đồi cao, sườn dốc lớn", frost: "Cao", drought: "Cao", tip: "Vùng cao dốc lớn: giữ ẩm mùa khô (T2–T4) và chống rét/sương ở vùng >1.000 m." },
+      { name: "Bản Pú Súa", topo: "Đồi cao, sườn dốc lớn", frost: "Cao", drought: "Cao", tip: "Đồi cao xa nước: tủ gốc dày 5–10 cm, rãnh đồng mức, canh sương vùng cao." },
+      { name: "Bản Pá Liếng", topo: "Đồi cao, sườn dốc lớn", frost: "Cao", drought: "Cao", tip: "Ưu tiên giữ ẩm T2–T4 và phòng sương muối ở khu vực độ cao lớn." },
+      { name: "Bản Hồng Sọt", topo: "Đồi cao, sườn dốc lớn", frost: "Cao", drought: "Cao", tip: "Tủ gốc cách thân 10–15 cm, rãnh đồng mức và phòng sương ở đỉnh/sườn cao." },
+      { name: "Bản Hua Nậm", topo: "Đồi cao, sườn dốc lớn", frost: "Cao", drought: "Cao", tip: "Chống hạn T2–T4 bằng tủ gốc/rãnh đồng mức và lưu ý sương muối vùng cao." }
     ];
+    // shortcut: 25 bản liệt kê trong bảng 3.2b của báo cáo; đồng bộ danh sách hành chính mới nhất tại UBND xã khi in đại trà.
 
-    function loadUserLogs() {
-      try {
-        const raw = localStorage.getItem(NOTEBOOK_STORAGE_KEY);
-        return raw ? JSON.parse(raw) : [];
-      } catch (e) {
-        return [];
-      }
+    const pickerEl = document.getElementById("village-picker");
+    const resultEl = document.getElementById("village-result");
+
+    const badgeClass = (lvl) => lvl === "Cao" ? "b-high" : lvl === "Trung bình" ? "b-mid" : "b-low";
+
+    function selectVillage(v, btn) {
+      pickerEl.querySelectorAll(".loc-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      resultEl.innerHTML = `
+        <strong>${v.name}</strong> — Vi địa hình: <em>${v.topo}</em><br/>
+        Sương muối: <span class="badge ${badgeClass(v.frost)}">${v.frost}</span> &nbsp;
+        Hạn hán: <span class="badge ${badgeClass(v.drought)}">${v.drought}</span><br/>
+        <span style="display:block; margin-top:6px;"><strong>Việc cần làm:</strong> ${v.tip}</span>
+      `;
     }
 
-    function saveUserLogs(logs) {
-      try {
-        localStorage.setItem(NOTEBOOK_STORAGE_KEY, JSON.stringify(logs));
-      } catch (e) {}
-    }
+    VILLAGES.forEach((v, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "loc-btn";
+      btn.textContent = v.name;
+      btn.addEventListener("click", () => selectVillage(v, btn));
+      pickerEl.appendChild(btn);
+      if (i === 0) selectVillage(v, btn);
+    });
 
-    function renderNotebook() {
-      const tbody = document.getElementById("notebook-tbody");
-      const allLogs = [...DEFAULT_LOGS, ...loadUserLogs()];
-      tbody.innerHTML = "";
-
-      allLogs.forEach((row, idx) => {
-        const tr = document.createElement("tr");
-        const userIdx = idx - DEFAULT_LOGS.length;
-        tr.innerHTML = `
-          <td>${row.isSample ? `<em>${escapeHtml(row.date)}</em>` : `<strong>${escapeHtml(row.date)}</strong>`}</td>
-          <td>${escapeHtml(row.weather)}</td>
-          <td>${escapeHtml(row.symptom)}</td>
-          <td>${escapeHtml(row.action)}</td>
-          <td>${escapeHtml(row.result || "Đang theo dõi...")}</td>
-          <td>${row.isSample ? `<span style="color:#8C7A6B;font-size:0.78rem;">Mẫu</span>` : `<button type="button" class="btn-del-row" data-idx="${userIdx}">Xóa</button>`}</td>
-        `;
-        tbody.appendChild(tr);
+    // Tab cẩm nang
+    document.querySelectorAll(".tab").forEach((t) => {
+      t.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        t.classList.add("active");
+        document.getElementById(t.dataset.tab).classList.add("active");
       });
+    });
 
-      tbody.querySelectorAll(".btn-del-row").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const logs = loadUserLogs();
-          logs.splice(Number(btn.dataset.idx), 1);
-          saveUserLogs(logs);
-          renderNotebook();
-          showToast("Đã xóa dòng ghi chép.");
-        });
-      });
+    // Nhật ký 5 cột lưu localStorage
+    const KEY = "muong_ang_log_v2";
+    const SAMPLE = [{ date: "15/12 (Mẫu)", type: "Sương muối (CAO)", sign: "Sương đọng sáng sớm", act: "Tưới rửa sương trước nắng mọc", after: "Lá xanh, không cháy", sample: true }];
+    const getLogs = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } };
+    const setLogs = (d) => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch {} };
+
+    function renderLogs() {
+      const tbody = document.getElementById("log-tbody");
+      const all = [...SAMPLE, ...getLogs()];
+      tbody.innerHTML = all.map((r, idx) => `
+        <tr>
+          <td>${r.date}</td>
+          <td>${r.type}</td>
+          <td>${r.sign}</td>
+          <td>${r.act}</td>
+          <td>${r.after || "Đang theo dõi"}</td>
+          <td>${r.sample ? "Mẫu" : `<button type="button" class="btn-sm" data-del="${idx - SAMPLE.length}">Xóa</button>`}</td>
+        </tr>
+      `).join("");
+      tbody.querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", () => {
+        const list = getLogs();
+        list.splice(Number(b.dataset.del), 1);
+        setLogs(list);
+        renderLogs();
+        showToast("Đã xóa dòng nhật ký.");
+      }));
     }
 
-    document.getElementById("notebook-form").addEventListener("submit", (e) => {
+    document.getElementById("log-form").addEventListener("submit", (e) => {
       e.preventDefault();
-      const date = document.getElementById("log-date").value.trim();
-      const weather = document.getElementById("log-weather").value;
-      const symptom = document.getElementById("log-symptom").value.trim();
-      const action = document.getElementById("log-action").value.trim();
-      const result = document.getElementById("log-result").value.trim();
-      if (!date || !symptom || !action) return;
-
-      const logs = loadUserLogs();
-      logs.push({ date, weather, symptom, action, result });
-      saveUserLogs(logs);
-      renderNotebook();
+      const date = document.getElementById("l-date").value.trim();
+      const type = document.getElementById("l-type").value;
+      const sign = document.getElementById("l-sign").value.trim();
+      const act = document.getElementById("l-act").value.trim();
+      if (!date || !sign || !act) return;
+      const list = getLogs();
+      list.push({ date, type, sign, act, after: "" });
+      setLogs(list);
+      renderLogs();
       e.target.reset();
-      showToast("Đã lưu ghi chép vào Sổ tay trên máy!");
+      showToast("Đã lưu vào nhật ký trên điện thoại.");
     });
 
-    document.getElementById("btn-print-notebook").addEventListener("click", () => {
-      document.body.classList.add("print-notebook-only");
-      window.print();
-      setTimeout(() => document.body.classList.remove("print-notebook-only"), 300);
+    const fontBtn = document.getElementById("btn-font");
+    fontBtn.addEventListener("click", () => {
+      const on = document.body.classList.toggle("large-text");
+      fontBtn.setAttribute("aria-pressed", String(on));
+      showToast(on ? "Đã bật chữ lớn" : "Đã về cỡ chữ thường");
     });
 
-    const fontToggleBtn = document.getElementById("font-toggle");
-    fontToggleBtn.addEventListener("click", () => {
-      const isLarge = document.body.classList.toggle("large-text");
-      fontToggleBtn.setAttribute("aria-pressed", String(isLarge));
-      showToast(isLarge ? "Đã bật chế độ chữ lớn" : "Đã về cỡ chữ mặc định");
-    });
-
-    const menuToggle = document.getElementById("menu-toggle");
-    const navLinks = document.getElementById("nav-links");
-    menuToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
-    navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => navLinks.classList.remove("open"));
-    });
-
-    const faqItems = document.querySelectorAll(".faq-item");
-    const toggleAllFaqBtn = document.getElementById("btn-toggle-all-faq");
-
-    function setFaqState(item, open) {
-      const btn = item.querySelector(".faq-question");
-      const answer = item.querySelector(".faq-answer");
-      item.classList.toggle("open", open);
-      btn.setAttribute("aria-expanded", String(open));
-      answer.style.maxHeight = open ? answer.scrollHeight + "px" : null;
-    }
-
-    function syncToggleAllFaqLabel() {
-      const allOpen = Array.from(faqItems).every((it) => it.classList.contains("open"));
-      toggleAllFaqBtn.textContent = allOpen ? "Thu gọn tất cả" : "Mở tất cả câu trả lời";
-    }
-
-    faqItems.forEach((item) => {
-      item.querySelector(".faq-question").addEventListener("click", () => {
-        setFaqState(item, !item.classList.contains("open"));
-        syncToggleAllFaqLabel();
-      });
-    });
-
-    toggleAllFaqBtn.addEventListener("click", () => {
-      const shouldOpenAll = !Array.from(faqItems).every((it) => it.classList.contains("open"));
-      faqItems.forEach((it) => setFaqState(it, shouldOpenAll));
-      syncToggleAllFaqLabel();
-    });
-
-    document.getElementById("btn-print").addEventListener("click", () => {
-      document.body.classList.remove("print-notebook-only");
-      window.print();
-    });
-
-    document.getElementById("btn-share").addEventListener("click", async () => {
-      const shareData = {
-        title: "Cẩm nang thích ứng sương muối và hạn hán cho cà phê Arabica Mường Ảng",
-        text: "Cẩm nang tra cứu cách phòng chống sương muối, hạn hán, sạt lở cho cây cà phê Arabica xã Mường Ảng.",
-        url: window.location.href
-      };
-      if (navigator.share) {
-        try { await navigator.share(shareData); } catch (e) {}
-      } else if (navigator.clipboard) {
-        try {
-          await navigator.clipboard.writeText(window.location.href);
-          showToast("Đã sao chép đường dẫn để gửi cho bà con!");
-        } catch (e) {
-          showToast("Hãy sao chép đường dẫn trên thanh địa chỉ để gửi.");
-        }
-      } else {
-        showToast("Hãy sao chép đường dẫn trên thanh địa chỉ để gửi.");
-      }
-    });
-
-    const header = document.getElementById("site-header");
-    const backToTop = document.getElementById("back-to-top");
-
-    window.addEventListener("scroll", () => {
-      const y = window.scrollY;
-      header.classList.toggle("scrolled", y > 20);
-      backToTop.classList.toggle("visible", y > 420);
-    }, { passive: true });
-
-    backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
-
-    renderDisasters();
-    renderNotebook();
+    renderLogs();
   </script>
 </body>
 </html>
