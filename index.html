@@ -152,6 +152,7 @@
     .map-frame { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px; margin-bottom: 14px; }
     .map-frame svg { width: 100%; height: auto; display: block; border-radius: 8px; }
     .map-note { font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
+    .layer-off { opacity: 0.14; transition: opacity 0.2s ease; }
 
     .topo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
     .topo-card { border: 1.5px solid var(--line); border-radius: 12px; padding: 13px; background: var(--bg); display: flex; flex-direction: column; gap: 8px; }
@@ -228,6 +229,7 @@
         </span>
       </a>
       <div class="nav-right">
+        <a href="#infographic-dia-hinh" class="btn-sm" id="ui-nav-ig">Infographic 3D</a>
         <a href="#vi-dia-hinh" class="btn-sm" id="ui-nav-topo">Bản &amp; Mức độ</a>
         <a href="#cam-nang" class="btn-sm" id="ui-nav-guide">Cẩm nang</a>
         <button type="button" class="btn-sm" id="btn-lang" aria-pressed="false">Hmong / Tiếng Mông</button>
@@ -269,11 +271,9 @@
               </filter>
             </defs>
             <rect width="420" height="175" rx="8" fill="url(#h3dSky)"/>
-            <!-- Mặt cắt 3D (mặt đất + khối sâu địa chất) -->
             <path d="M0 124 Q65 148 132 114 T288 66 L420 38 L420 150 L288 175 L132 175 L0 162 Z" fill="url(#h3dSlope)"/>
             <path d="M0 162 L132 175 L288 175 L420 150 L420 175 L0 175 Z" fill="url(#h3dSide)"/>
             <path d="M0 124 Q65 148 132 114 T288 66 L420 38" stroke="#255231" stroke-width="5" fill="none" stroke-linecap="round"/>
-            <!-- Vùng trũng đọng sương 3D -->
             <ellipse cx="66" cy="138" rx="36" ry="9" fill="#2A7BB0" opacity="0.85"/>
             <ellipse cx="66" cy="136" rx="28" ry="5" fill="#9ED3F2" opacity="0.65"/>
             <path d="M54 70 L76 122" stroke="#0C4E73" stroke-width="2.4" stroke-dasharray="4 3"/>
@@ -281,13 +281,112 @@
             <rect x="10" y="10" width="152" height="44" rx="8" fill="#EEF7FC" stroke="#0C4E73" filter="url(#h3dShadow)"/>
             <text id="svg-hero-t1" x="18" y="28" fill="#0C4E73" font-size="10.5" font-weight="800">Thung lũng / khe trũng</text>
             <text id="svg-hero-s1" x="18" y="44" fill="#27160E" font-size="10">Sương muối CAO (T12–T1)</text>
-            <!-- Đỉnh đồi 3D chịu hạn -->
             <circle cx="378" cy="30" r="16" fill="#E67E22"/>
             <circle cx="378" cy="30" r="23" fill="#E67E22" opacity="0.22"/>
             <rect x="206" y="10" width="152" height="44" rx="8" fill="#FFF7EB" stroke="#944006" filter="url(#h3dShadow)"/>
             <text id="svg-hero-t2" x="214" y="28" fill="#944006" font-size="10.5" font-weight="800">Đồi cao / sườn dốc lớn</text>
             <text id="svg-hero-s2" x="214" y="44" fill="#27160E" font-size="10">Hạn hán CAO (T2–T4)</text>
           </svg>
+        </div>
+      </div>
+    </section>
+
+    <section id="infographic-dia-hinh">
+      <div class="container">
+        <div class="sec-head">
+          <h2 id="ig-title">Infographic Thiên Tai Trên Địa Hình Cà Phê Mường Ảng</h2>
+          <p id="ig-subtitle">Mô phỏng trực quan sương muối tích tụ ở vùng trũng và hạn hán – gió Lào trên đồi cao, sườn dốc lớn; bấm nút để bật/tắt từng lớp thiên tai.</p>
+        </div>
+
+        <div class="panel">
+          <div class="map-switch">
+            <button type="button" class="loc-btn active" data-layer="frost" id="btn-ig-frost">❄️ Lớp Sương muối</button>
+            <button type="button" class="loc-btn active" data-layer="drought" id="btn-ig-drought">☀️ Lớp Hạn hán</button>
+          </div>
+
+          <div class="map-frame">
+            <svg class="infographic" viewBox="0 0 920 430" role="img" aria-label="Infographic mô phỏng sương muối ở vùng trũng và hạn hán ở sườn dốc Mường Ảng">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#DDF0FA"/>
+                  <stop offset="55%" stop-color="#FAF6F0"/>
+                  <stop offset="100%" stop-color="#FCE7C8"/>
+                </linearGradient>
+                <linearGradient id="terrainTop" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#5B95B8"/>
+                  <stop offset="32%" stop-color="#5E8C61"/>
+                  <stop offset="68%" stop-color="#C98A4B"/>
+                  <stop offset="100%" stop-color="#9E5222"/>
+                </linearGradient>
+                <linearGradient id="terrainCut" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#6F492C"/>
+                  <stop offset="100%" stop-color="#3E2514"/>
+                </linearGradient>
+                <filter id="cardShadow" x="-10%" y="-10%" width="125%" height="125%">
+                  <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#27160E" flood-opacity="0.16"/>
+                </filter>
+              </defs>
+
+              <rect width="920" height="430" fill="url(#skyGrad)"/>
+
+              <path d="M0 245 Q115 328 235 255 T490 198 T755 128 L920 96 L920 356 L755 384 L490 402 L235 388 L0 364 Z" fill="url(#terrainTop)"/>
+              <path d="M0 364 L235 388 L490 402 L755 384 L920 356 L920 430 L0 430 Z" fill="url(#terrainCut)"/>
+              <path d="M0 245 Q115 328 235 255 T490 198 T755 128 L920 96" stroke="#255231" stroke-width="5" fill="none"/>
+
+              <g stroke="#FFF7EB" stroke-opacity="0.45" stroke-width="2" fill="none" stroke-dasharray="8 6">
+                <path d="M295 268 Q490 226 710 168"/>
+                <path d="M345 304 Q525 266 765 204"/>
+              </g>
+
+              <g id="layer-frost">
+                <ellipse cx="145" cy="296" rx="88" ry="18" fill="#0C4E73" opacity="0.65"/>
+                <ellipse cx="145" cy="292" rx="68" ry="10" fill="#BCE3FA" opacity="0.8"/>
+
+                <g fill="#FFFFFF" stroke="#0C4E73" stroke-width="2" filter="url(#cardShadow)">
+                  <circle cx="96" cy="116" r="24"/>
+                  <circle cx="124" cy="108" r="30"/>
+                  <circle cx="156" cy="118" r="22"/>
+                  <rect x="94" y="116" width="66" height="24" rx="12" stroke="none"/>
+                </g>
+                <g stroke="#0C4E73" stroke-width="2.2" stroke-linecap="round">
+                  <path d="M108 158 L108 176 M100 167 L116 167"/>
+                  <path d="M142 166 L142 186 M133 176 L151 176"/>
+                  <path d="M174 156 L174 174 M166 165 L182 165"/>
+                </g>
+
+                <path d="M208 148 Q192 212 164 274" stroke="#0C4E73" stroke-width="3.5" stroke-dasharray="6 5" fill="none"/>
+                <polygon points="161,282 158,268 172,272" fill="#0C4E73"/>
+
+                <rect x="24" y="20" width="274" height="72" rx="10" fill="#EEF7FC" stroke="#0C4E73" stroke-width="1.8" filter="url(#cardShadow)"/>
+                <text id="ig-f-title" x="38" y="45" fill="#0C4E73" font-size="14" font-weight="800">❄️ SƯƠNG MUỐI (T12–T2)</text>
+                <text id="ig-f-sub1" x="38" y="65" fill="#27160E" font-size="11.5" font-weight="700">Thung lũng, khe trũng • Lá ~0°C</text>
+                <text id="ig-f-sub2" x="38" y="82" fill="#0C4E73" font-size="11">Rửa sương trước nắng mọc • Hun khói nhẹ</text>
+              </g>
+
+              <g>
+                <rect x="364" y="284" width="194" height="58" rx="10" fill="#EBF4ED" stroke="#255231" stroke-width="1.5" filter="url(#cardShadow)"/>
+                <text id="ig-m-title" x="378" y="307" fill="#255231" font-size="12.5" font-weight="800">🌿 SƯỜN DỐC VỪA</text>
+                <text id="ig-m-sub" x="378" y="327" fill="#27160E" font-size="11">Rủi ro kép • Tủ gốc 10–15 cm</text>
+              </g>
+
+              <g id="layer-drought">
+                <circle cx="826" cy="76" r="34" fill="#E67E22"/>
+                <circle cx="826" cy="76" r="48" fill="#E67E22" opacity="0.22"/>
+                <path d="M774 88 Q686 78 604 114" stroke="#944006" stroke-width="3.2" stroke-dasharray="7 5" fill="none"/>
+                <path d="M780 112 Q694 106 618 140" stroke="#944006" stroke-width="3.2" stroke-dasharray="7 5" fill="none"/>
+
+                <path d="M686 244 L692 276 L678 312 M782 204 L790 238 L774 274" stroke="#4D2D18" stroke-width="2.5" fill="none"/>
+
+                <rect x="598" y="20" width="298" height="72" rx="10" fill="#FFF7EB" stroke="#944006" stroke-width="1.8" filter="url(#cardShadow)"/>
+                <text id="ig-d-title" x="612" y="45" fill="#944006" font-size="14" font-weight="800">☀️ HẠN HÁN &amp; GIÓ LÀO (T3–T4)</text>
+                <text id="ig-d-sub1" x="612" y="65" fill="#27160E" font-size="11.5" font-weight="700">Đồi cao, dốc lớn • Đất 0–30 cm khô kiệt</text>
+                <text id="ig-d-sub2" x="612" y="82" fill="#944006" font-size="11">Rãnh đồng mức • Tưới lúc nở hoa</text>
+              </g>
+
+              <text id="ig-soil" x="24" y="408" fill="#FFF7EB" font-size="12" font-weight="700">Tầng đất canh tác &amp; rễ tơ (0–30 cm) • Chừa trống cổ rễ, phủ dày 5–10 cm (cách thân 10–15 cm)</text>
+            </svg>
+            <p class="map-note" id="ig-caption">Ghi chú: Infographic khái niệm dựa trên tài liệu song ngữ Việt – Mông; bấm nút bật/tắt lớp thiên tai hoặc đổi ngôn ngữ ở thanh trên cùng.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -386,7 +485,6 @@
           </div>
 
           <div class="map-frame" id="map-frame">
-            <!-- Bản đồ vi địa hình 3D Sương muối xã Mường Ảng -->
             <svg id="svg-map-frost" viewBox="0 0 680 205" aria-label="Bản đồ vi địa hình 3D nguy cơ sương muối xã Mường Ảng">
               <defs>
                 <linearGradient id="m3dFrostSky" x1="0" y1="0" x2="0" y2="1">
@@ -407,19 +505,14 @@
                 </filter>
               </defs>
               <rect width="680" height="205" rx="8" fill="url(#m3dFrostSky)"/>
-              <!-- Đường đồng mức 3D phía sau -->
               <path d="M20 156 L158 52 L288 118 L430 60 L558 130 L660 66 L660 168 L20 168 Z" fill="url(#m3dFrostRidge)" opacity="0.92"/>
-              <!-- Mặt cắt địa chất 3D phía trước -->
               <path d="M20 168 L158 76 L288 134 L430 82 L558 144 L660 92 L660 184 L20 184 Z" fill="url(#m3dFrostCut)"/>
-              <!-- Đáy thung lũng / khe trũng tụ khí lạnh 3D -->
               <ellipse cx="182" cy="148" rx="52" ry="12" fill="#0B3C5D"/>
               <ellipse cx="182" cy="145" rx="42" ry="7" fill="#BCE3FA" opacity="0.7"/>
               <ellipse cx="432" cy="142" rx="48" ry="11" fill="#0B3C5D"/>
               <ellipse cx="432" cy="139" rx="38" ry="6.5" fill="#BCE3FA" opacity="0.7"/>
-              <!-- Mũi tên luồng khí lạnh đổ xuống trũng -->
               <path d="M142 66 L176 134" stroke="#FFFFFF" stroke-width="2.4" stroke-dasharray="4 3" fill="none"/>
               <polygon points="178,139 170,132 179,129" fill="#FFFFFF"/>
-              <!-- Nhãn bản đồ 3D -->
               <rect x="28" y="14" width="234" height="34" rx="7" fill="#FFFFFF" stroke="#0C4E73" filter="url(#m3dDrop)"/>
               <text id="m3d-f-l1" x="38" y="35" fill="#0C4E73" font-size="10.5" font-weight="800">Núi cao &gt;1.000 m (tới 1.671 m): Sương muối CAO</text>
               <rect x="284" y="14" width="218" height="34" rx="7" fill="#0C4E73" filter="url(#m3dDrop)"/>
@@ -427,7 +520,6 @@
               <text id="m3d-f-l3" x="492" y="176" fill="#E3F4FD" font-size="10" font-weight="700">Sườn thoáng / nơi thấp ~545 m</text>
             </svg>
 
-            <!-- Bản đồ vi địa hình 3D Hạn hán xã Mường Ảng -->
             <svg id="svg-map-drought" viewBox="0 0 680 205" style="display:none;" aria-label="Bản đồ vi địa hình 3D nguy cơ hạn hán xã Mường Ảng">
               <defs>
                 <linearGradient id="m3dDrSky" x1="0" y1="0" x2="0" y2="1">
@@ -445,17 +537,12 @@
                 </linearGradient>
               </defs>
               <rect width="680" height="205" rx="8" fill="url(#m3dDrSky)"/>
-              <!-- Sườn núi 3D dốc đứng & mặt cắt đất -->
               <path d="M20 158 L168 50 L312 114 L462 44 L660 128 L660 168 L20 168 Z" fill="url(#m3dDrSlope)"/>
               <path d="M20 168 L168 74 L312 132 L462 68 L660 144 L660 184 L20 184 Z" fill="url(#m3dDrCut)"/>
-              <!-- Rãnh đồng mức 3D bậc thang trên sườn dốc -->
               <path d="M95 112 L135 104 M235 98 L280 90 M510 92 L555 84" stroke="#FFF4DC" stroke-width="3" stroke-linecap="round"/>
-              <!-- Vùng trũng / ven suối giữ ẩm tốt hơn -->
               <ellipse cx="322" cy="148" rx="46" ry="10" fill="#FCE5C2"/>
-              <!-- Mặt trời 3D -->
               <circle cx="614" cy="36" r="18" fill="#E67E22"/>
               <circle cx="614" cy="36" r="26" fill="#E67E22" opacity="0.22"/>
-              <!-- Nhãn bản đồ 3D -->
               <rect x="28" y="14" width="338" height="34" rx="7" fill="#944006" filter="url(#m3dDrop)"/>
               <text id="m3d-d-l1" x="38" y="35" fill="#FFFFFF" font-size="10.5" font-weight="800">Đồi cao, sườn dốc lớn hướng nắng: Hạn hán CAO – RẤT CAO (42%)</text>
               <text id="m3d-d-l2" x="252" y="176" fill="#FCE5C2" font-size="10" font-weight="700">Vùng trũng / ven suối: Hạn hán THẤP</text>
@@ -606,25 +693,19 @@
           <stop offset="100%" stop-color="#4A3222"/>
         </linearGradient>
       </defs>
-
       <rect width="640" height="220" rx="12" fill="url(#frostBg)"/>
-
       <circle cx="62" cy="42" r="16" fill="#FFF6D6" stroke="#8FB8D6" stroke-width="1.5"/>
       <circle cx="115" cy="28" r="2.2" fill="#2E6F95"/><circle cx="152" cy="44" r="1.8" fill="#2E6F95"/>
       <circle cx="195" cy="24" r="2.2" fill="#2E6F95"/><circle cx="236" cy="40" r="1.8" fill="#2E6F95"/>
       <text id="vf-t1" x="22" y="76" fill="#0C4E73" font-size="10.5" font-weight="800">Đêm quang mây, lặng gió</text>
-
       <path d="M98 84 Q126 112 152 134" stroke="#0C4E73" stroke-width="2.6" stroke-dasharray="5 4" fill="none"/>
       <polygon points="155,137 145,135 151,128" fill="#0C4E73"/>
       <text id="vf-t2" x="22" y="102" fill="#0C4E73" font-size="10" font-weight="700">Khí lạnh dồn đáy trũng</text>
-
       <path d="M0 156 Q165 186 330 152 T640 144 L640 220 L0 220 Z" fill="url(#frostSoil)"/>
       <path d="M120 162 Q175 174 230 162" stroke="#D9A75A" stroke-width="7" stroke-linecap="round" fill="none"/>
-
       <path d="M175 164 L175 96" stroke="#4D2D18" stroke-width="6" stroke-linecap="round"/>
       <path d="M175 124 Q138 112 114 122" stroke="#4D2D18" stroke-width="4" fill="none"/>
       <path d="M175 114 Q214 102 242 114" stroke="#4D2D18" stroke-width="4" fill="none"/>
-
       <ellipse cx="136" cy="114" rx="22" ry="11" transform="rotate(-14 136 114)" fill="#3C7346"/>
       <path d="M114 122 L125 118 L120 112 Z" fill="#2E1A12"/>
       <ellipse cx="218" cy="108" rx="23" ry="11" transform="rotate(14 218 108)" fill="#3C7346"/>
@@ -632,7 +713,6 @@
       <g stroke="#FFFFFF" stroke-width="1.6" fill="#B6E2FA">
         <circle cx="134" cy="112" r="3"/><circle cx="216" cy="107" r="3"/><circle cx="175" cy="92" r="3.5"/>
       </g>
-
       <rect x="268" y="20" width="166" height="92" rx="10" fill="#FFFFFF" stroke="#0C4E73" stroke-width="1.5"/>
       <rect x="284" y="34" width="10" height="44" rx="5" fill="#DCEEF8"/>
       <rect x="286" y="56" width="6" height="22" rx="3" fill="#0C4E73"/>
@@ -641,13 +721,11 @@
       <text id="vf-b2" x="304" y="60" fill="#27160E" font-size="10" font-weight="700">&lt;5°C: ngừng quang hợp</text>
       <text id="vf-b3" x="304" y="78" fill="#962221" font-size="10" font-weight="700">Cháy đen lá, chồi non</text>
       <text id="vf-b4" x="304" y="96" fill="#5A473C" font-size="9.5">Chờ hết rét mới tỉa cành</text>
-
       <rect x="448" y="20" width="176" height="92" rx="10" fill="#0C4E73"/>
       <text id="vf-r1" x="460" y="42" fill="#FFFFFF" font-size="10.5" font-weight="800">TƯỚI RỬA SƯƠNG</text>
       <text id="vf-r2" x="460" y="58" fill="#E3F4FD" font-size="10.5" font-weight="800">TRƯỚC NẮNG MỌC</text>
       <text id="vf-r3" x="460" y="78" fill="#CBEBFC" font-size="9.5">• Hun khói nhẹ đầu gió</text>
       <text id="vf-r4" x="460" y="95" fill="#FFD6D6" font-size="9.5" font-weight="700">✕ Cấm tưới khi nắng lên</text>
-
       <text id="vf-foot" x="18" y="204" fill="#FFF7EB" font-size="10.5" font-weight="700">Vùng trũng / khe trũng lặng gió: Sương muối CAO (T12–T1) • Tủ gốc thoáng cổ rễ</text>
     </svg>
 
@@ -666,42 +744,33 @@
           <stop offset="100%" stop-color="#6E411C"/>
         </linearGradient>
       </defs>
-
       <rect width="640" height="220" rx="12" fill="url(#droughtBg)"/>
-
       <circle cx="578" cy="44" r="22" fill="#E67E22"/>
       <circle cx="578" cy="44" r="30" fill="#E67E22" opacity="0.22"/>
       <path d="M542 40 Q486 30 434 46" stroke="#B83B14" stroke-width="2.4" fill="none" stroke-dasharray="5 3"/>
       <path d="M536 60 Q482 52 430 66" stroke="#B83B14" stroke-width="2.4" fill="none" stroke-dasharray="5 3"/>
       <text id="vd-sun" x="426" y="25" fill="#944006" font-size="10.5" font-weight="800">Gió Lào &amp; nắng gắt (T2–T4)</text>
-
       <rect x="0" y="126" width="640" height="34" fill="url(#topDrySoil)"/>
       <rect x="0" y="160" width="640" height="60" fill="url(#subSoil)"/>
       <line x1="0" y1="160" x2="640" y2="160" stroke="#5A3522" stroke-width="1.5" stroke-dasharray="4 3"/>
-
       <path d="M68 126 L74 142 L66 156 M268 126 L262 143 L270 158" stroke="#5A3522" stroke-width="1.8" fill="none"/>
       <path d="M168 126 L168 188 M168 136 L132 148 M168 140 L206 148 M168 148 L142 162 M168 150 L196 164" stroke="#462712" stroke-width="2.2" fill="none"/>
-
       <path d="M168 126 L168 62" stroke="#4D2D18" stroke-width="6" stroke-linecap="round"/>
       <path d="M168 88 Q128 96 108 112" stroke="#4D2D18" stroke-width="4" fill="none"/>
       <path d="M168 82 Q210 90 232 108" stroke="#4D2D18" stroke-width="4" fill="none"/>
       <ellipse cx="128" cy="96" rx="20" ry="9" transform="rotate(-12 128 96)" fill="#8E7A38"/>
       <ellipse cx="210" cy="92" rx="20" ry="9" transform="rotate(12 210 92)" fill="#7F7334"/>
       <circle cx="114" cy="116" r="4" fill="#FFFDF8"/><circle cx="226" cy="114" r="4" fill="#962221"/>
-
       <rect x="114" y="116" width="38" height="10" rx="3" fill="#255231"/>
       <rect x="184" y="116" width="38" height="10" rx="3" fill="#255231"/>
-
       <rect x="284" y="18" width="144" height="96" rx="10" fill="#FFFFFF" stroke="#944006" stroke-width="1.5"/>
       <text id="vd-m1" x="294" y="37" fill="#944006" font-size="10.5" font-weight="800">Tủ gốc đúng chuẩn</text>
       <text id="vd-m2" x="294" y="55" fill="#255231" font-size="10" font-weight="800">• Cách thân 10–15 cm</text>
       <text id="vd-m3" x="294" y="72" fill="#255231" font-size="10" font-weight="800">• Dày 5–10 cm</text>
       <text id="vd-m4" x="294" y="90" fill="#5A473C" font-size="9.5">Chừa trống cổ rễ, vỏ</text>
       <text id="vd-m5" x="294" y="104" fill="#5A473C" font-size="9.5">cà phê ủ hoai / cỏ khô</text>
-
       <rect x="442" y="88" width="182" height="32" rx="8" fill="#944006"/>
       <text id="vd-r1" x="452" y="108" fill="#FFFFFF" font-size="10" font-weight="700">Rễ tơ (0–30 cm) khát → Rụng hoa</text>
-
       <text id="vd-foot1" x="18" y="180" fill="#FFF7EB" font-size="10.5" font-weight="700">Đồi cao, sườn dốc lớn: Hạn hán CAO–RẤT CAO (42% diện tích, thiếu hụt ~212 mm)</text>
       <text id="vd-foot2" x="18" y="200" fill="#FDECCF" font-size="10" font-weight="600">Giải pháp: Đào rãnh đồng mức giữ nước • Tưới lúc nở hoa – đậu quả • Bổ sung Kali</text>
     </svg>
@@ -741,6 +810,7 @@
         fontBtn: "A+ Chữ lớn",
         brandTitle: "Cẩm Nang Cà Phê Arabica",
         brandSub: "Xã Mường Ảng • Điện Biên",
+        navIg: "Infographic 3D",
         navTopo: "Bản & Mức độ",
         navGuide: "Cẩm nang",
         heroH1: 'Thích ứng <span>Sương muối &amp; Hạn hán</span> cho cà phê Arabica Mường Ảng',
@@ -750,6 +820,20 @@
         kpi3v: "42% diện tích", kpi3l: "Hạn hán cao/rất cao (T2–T4)",
         heroT1: "Thung lũng / khe trũng", heroS1: "Sương muối CAO (T12–T1)",
         heroT2: "Đồi cao / sườn dốc lớn", heroS2: "Hạn hán CAO (T2–T4)",
+        igTitle: "Infographic Thiên Tai Trên Địa Hình Cà Phê Mường Ảng",
+        igSubtitle: "Mô phỏng trực quan sương muối tích tụ ở vùng trũng và hạn hán – gió Lào trên đồi cao, sườn dốc lớn; bấm nút để bật/tắt từng lớp thiên tai.",
+        btnIgFrost: "❄️ Lớp Sương muối",
+        btnIgDrought: "☀️ Lớp Hạn hán",
+        igFTitle: "❄️ SƯƠNG MUỐI (T12–T2)",
+        igFSub1: "Thung lũng, khe trũng • Lá ~0°C",
+        igFSub2: "Rửa sương trước nắng mọc • Hun khói nhẹ",
+        igMTitle: "🌿 SƯỜN DỐC VỪA",
+        igMSub: "Rủi ro kép • Tủ gốc 10–15 cm",
+        igDTitle: "☀️ HẠN HÁN & GIÓ LÀO (T3–T4)",
+        igDSub1: "Đồi cao, dốc lớn • Đất 0–30 cm khô kiệt",
+        igDSub2: "Rãnh đồng mức • Tưới lúc nở hoa",
+        igSoil: "Tầng đất canh tác & rễ tơ (0–30 cm) • Chừa trống cổ rễ, phủ dày 5–10 cm (cách thân 10–15 cm)",
+        igCap: "Ghi chú: Infographic khái niệm dựa trên tài liệu song ngữ Việt – Mông; bấm nút bật/tắt lớp thiên tai hoặc đổi ngôn ngữ ở thanh trên cùng.",
         hazH2: "2 thiên tai trọng tâm trên cà phê Arabica",
         hazP: "Giới thiệu ngắn gọn, tranh minh họa trực quan và thao tác làm đúng – tránh sai khi ra vườn.",
         qPh: "Lọc nhanh (vd: 0°C, rễ tơ, tủ gốc, rửa sương)...",
@@ -817,6 +901,7 @@
         fontBtn: "A+ Ntawv loj",
         brandTitle: "Phau Ntawv Qhia Cog Kas Fes",
         brandSub: "Zej zog Mường Ảng • Xeev Điện Biên",
+        navIg: "Infographic 3D",
         navTopo: "3 Hom Av & Zos",
         navGuide: "Phau ntawv",
         heroH1: 'Hloov kho rau <span>Kev raug te &amp; Ntuj qhuav</span> rau vaj kas fes Mường Ảng',
@@ -826,6 +911,20 @@
         kpi3v: "42% thaj av", kpi3l: "Pheej hmoo ntuj qhuav siab (T2–T4)",
         heroT1: "Hav nqaim / qhov chaw qis", heroS1: "Raug te SIAB (T12–T1)",
         heroT2: "Toj siab / ntug roob ntxhab", heroS2: "Ntuj qhuav SIAB (T2–T4)",
+        igTitle: "Daim Duab Qhia Kev Raug Te & Ntuj Qhuav Hauv Mường Ảng",
+        igSubtitle: "Daim duab 3D qhia kev raug te hauv hav qis thiab ntuj qhuav saum toj siab; nias qhib los sis kaw txheeb huab cua.",
+        btnIgFrost: "❄️ Txheeb Kev raug te",
+        btnIgDrought: "☀️ Txheeb Ntuj qhuav",
+        igFTitle: "❄️ KEV RAUG TE (T12–T2)",
+        igFSub1: "Hav nqaim, qhov chaw qis • Nplooj ~0°C",
+        igFSub2: "Ntxuav ua ntej hnub tawm • Zes pa taws me",
+        igMTitle: "🌿 TOJ ROOB SAB NQES",
+        igMSub: "Pheej hmoo ob yam • Npog 10–15 cm",
+        igDTitle: "☀️ NTUJ QHUAV & CUA QHUAV (T3–T4)",
+        igDSub1: "Toj siab, roob ntxhab • Av 0–30 cm qhuav",
+        igDSub2: "Kwj deg sib luag • Ywg caij paj tawg",
+        igSoil: "Txheeb av & cag mos (0–30 cm) • Cia qhov txuas cag dawb, tuab 5–10 cm (deb 10–15 cm)",
+        igCap: "Lus ceeb toom: Daim duab qhia raws li phau ntawv Hmoob–Việt; nias qhib/kaw txheeb huab cua los sis hloov lus.",
         hazH2: "2 yam huab cua tseem ceeb rau vaj kas fes",
         hazP: "Paub ceev txog kev raug te thiab ntuj qhuav, daim duab 3D thiab txoj kev ua kom raug – tsis txhob ua yuam kev.",
         qPh: "Nrhiav ceev (piv txwv: 0°C, npog cag, ntxuav nplooj)...",
@@ -917,7 +1016,6 @@
       { name: "Bản Hồng Sọt", topoVi: "Đồi cao, sườn dốc lớn", topoHmn: "Toj siab, ntug roob ntxhab", frostVi: "Cao", frostHmn: "SIAB", droughtVi: "Cao", droughtHmn: "SIAB", tipVi: "Tủ gốc cách thân 10–15 cm, rãnh đồng mức và phòng sương ở đỉnh/sườn cao.", tipHmn: "Npog cag deb 10–15 cm, kwj deg sib luag thiab tiv thaiv raug te saum toj siab." },
       { name: "Bản Hua Nậm", topoVi: "Đồi cao, sườn dốc lớn", topoHmn: "Toj siab, ntug roob ntxhab", frostVi: "Cao", frostHmn: "SIAB", droughtVi: "Cao", droughtHmn: "SIAB", tipVi: "Chống hạn T2–T4 bằng tủ gốc/rãnh đồng mức và lưu ý sương muối vùng cao.", tipHmn: "Tiv thaiv ntuj qhuav T2–T4 siv npog cag/kwj deg thiab ceeb raug te toj siab." }
     ];
-    // shortcut: 25 bản liệt kê trong bảng 3.2b của báo cáo; đồng bộ danh sách hành chính mới nhất tại UBND xã khi in đại trà.
 
     let currentLang = "vi";
     let currentMap = "frost";
@@ -968,6 +1066,7 @@
       setTxt("btn-font", t.fontBtn);
       setTxt("ui-brand-title", t.brandTitle);
       setTxt("ui-brand-sub", t.brandSub);
+      setTxt("ui-nav-ig", t.navIg);
       setTxt("ui-nav-topo", t.navTopo);
       setTxt("ui-nav-guide", t.navGuide);
       setHtml("ui-hero-h1", t.heroH1);
@@ -977,6 +1076,23 @@
       setTxt("ui-kpi3-v", t.kpi3v); setTxt("ui-kpi3-l", t.kpi3l);
       setTxt("svg-hero-t1", t.heroT1); setTxt("svg-hero-s1", t.heroS1);
       setTxt("svg-hero-t2", t.heroT2); setTxt("svg-hero-s2", t.heroS2);
+
+      // Infographic 3D
+      setTxt("ig-title", t.igTitle);
+      setTxt("ig-subtitle", t.igSubtitle);
+      setTxt("btn-ig-frost", t.btnIgFrost);
+      setTxt("btn-ig-drought", t.btnIgDrought);
+      setTxt("ig-f-title", t.igFTitle);
+      setTxt("ig-f-sub1", t.igFSub1);
+      setTxt("ig-f-sub2", t.igFSub2);
+      setTxt("ig-m-title", t.igMTitle);
+      setTxt("ig-m-sub", t.igMSub);
+      setTxt("ig-d-title", t.igDTitle);
+      setTxt("ig-d-sub1", t.igDSub1);
+      setTxt("ig-d-sub2", t.igDSub2);
+      setTxt("ig-soil", t.igSoil);
+      setTxt("ig-caption", t.igCap);
+
       setTxt("ui-haz-h2", t.hazH2); setTxt("ui-haz-p", t.hazP);
       document.getElementById("q-hazard").placeholder = t.qPh;
       setTxt("ui-chip-all", t.chipAll); setTxt("ui-chip-frost", t.chipFrost); setTxt("ui-chip-drought", t.chipDrought);
@@ -1034,6 +1150,16 @@
       const next = currentLang === "vi" ? "hmn" : "vi";
       applyLanguage(next);
       showToast(next === "hmn" ? I18N.hmn.toastOn : I18N.vi.toastOff);
+    });
+
+    // Toggle layers on the 3D Infographic
+    document.querySelectorAll("[data-layer]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.layer;
+        const active = btn.classList.toggle("active");
+        const layerEl = document.getElementById(`layer-${key}`);
+        if (layerEl) layerEl.classList.toggle("layer-off", !active);
+      });
     });
 
     const chips = document.querySelectorAll(".chip");
