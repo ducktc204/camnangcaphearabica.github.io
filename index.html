@@ -411,7 +411,7 @@
           <article class="hazard-card" data-h="frost">
             <div class="hazard-top">
               <div>
-                <h3 id="ui-f-title">❄️ Sương muối (T12 – T2)</h3>
+                <h3 id="ui-f-title">❄️ Sương muối (T12 – T1)</h3>
                 <small id="ui-f-sub">Đêm quang mây, lặng gió • Bề mặt lá ~0°C • &lt;5°C ngừng quang hợp</small>
               </div>
               <button type="button" class="btn-sm" data-speak="frost">🔊 Nghe</button>
@@ -447,7 +447,11 @@
               <button type="button" class="btn-sm" data-speak="drought">🔊 Nghe</button>
             </div>
             <div class="hazard-svg"></div>
+<<<<<<< HEAD
+            <p class="intro-brief" id="ui-d-intro"><strong>Giới thiệu nhanh:</strong> Mùa khô (T10–T4) kéo dài và gay gắt vào tháng 2–4, nhất là năm El Niño làm đất 0–30 cm khô kiệt đúng lúc nở hoa – đậu quả non, gây rụng hoa và giảm năng suất nặng.</p>
+=======
             <p class="intro-brief" id="ui-d-intro"><strong>Giới thiệu nhanh:</strong> Mùa khô (T10–T4) kéo dài và gay gắt vào tháng 2–4, nhất là năm El Niño và khi có gió Lào, làm đất 0–30 cm khô kiệt đúng lúc nở hoa – đậu quả non, gây rụng hoa và giảm năng suất nặng.</p>
+>>>>>>> 8dbf92e68f24d8ead76158956b4dcddbe6b87c90
             <div class="do-dont">
               <div class="box-do">
                 <strong id="ui-d-do-h">✓ Nên làm</strong>
@@ -548,7 +552,7 @@
               <text id="m3d-d-l2" x="252" y="176" fill="#FCE5C2" font-size="10" font-weight="700">Vùng trũng / ven suối: Hạn hán THẤP</text>
             </svg>
 
-            <p class="map-note" id="map-caption">Bản đồ 3D Sương muối: 25% diện tích xã (~22,1 km²) nguy cơ cao và rất cao, tập trung ở thung lũng hẹp/khe trũng lặng gió và vùng núi cao &gt;1.000 m.</p>
+            <p class="map-note" id="map-caption">Bản đồ 3D Sương muối (kế thừa từ PGS.TS. Phạm Anh Tuấn, ĐH Tây Bắc): 25% diện tích xã (~22,1 km²) nguy cơ cao và rất cao, tập trung ở thung lũng hẹp/khe trũng lặng gió và vùng núi cao &gt;1.000 m.</p>
           </div>
 
           <div class="topo-grid" id="topo-grid">
@@ -581,7 +585,7 @@
             <div class="topo-card">
               <div class="risk-line">
                 <strong id="t3-name">3. Đồi cao, sườn dốc lớn</strong>
-                <span class="badge b-low" id="t3-f-badge">Sương muối: CAO (Cao &gt;1.000m)</span>
+                <span class="badge b-low" id="t3-f-badge">Sương muối: THẤP (Cao &gt;1.000m)</span>
               </div>
               <div class="risk-line">
                 <span style="color:var(--muted); font-weight:600;" id="t3-sub">Nắng gắt, xa nguồn nước</span>
@@ -729,7 +733,7 @@
       <text id="vf-foot" x="18" y="204" fill="#FFF7EB" font-size="10.5" font-weight="700">Vùng trũng / khe trũng lặng gió: Sương muối CAO (T12–T1) • Tủ gốc thoáng cổ rễ</text>
     </svg>
 
-    <svg id="svg-visual-drought" viewBox="0 0 640 220" aria-label="Hình minh họa 3D hạn hán và gió Lào làm khô tầng đất 0–30 cm cùng kỹ thuật tủ gốc cách thân 10–15 cm, dày 5–10 cm">
+    <svg id="svg-visual-drought" viewBox="0 0 640 220" aria-label="Hình minh họa 3D hạn hán và làm khô tầng đất 0–30 cm cùng kỹ thuật tủ gốc cách thân 10–15 cm, dày 5–10 cm">
       <defs>
         <linearGradient id="droughtBg" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#FCE0B3"/>
@@ -749,7 +753,7 @@
       <circle cx="578" cy="44" r="30" fill="#E67E22" opacity="0.22"/>
       <path d="M542 40 Q486 30 434 46" stroke="#B83B14" stroke-width="2.4" fill="none" stroke-dasharray="5 3"/>
       <path d="M536 60 Q482 52 430 66" stroke="#B83B14" stroke-width="2.4" fill="none" stroke-dasharray="5 3"/>
-      <text id="vd-sun" x="426" y="25" fill="#944006" font-size="10.5" font-weight="800">Gió Lào &amp; nắng gắt (T2–T4)</text>
+      <text id="vd-sun" x="426" y="25" fill="#944006" font-size="10.5" font-weight="800">nắng gắt (T2–T4)</text>
       <rect x="0" y="126" width="640" height="34" fill="url(#topDrySoil)"/>
       <rect x="0" y="160" width="640" height="60" fill="url(#subSoil)"/>
       <line x1="0" y1="160" x2="640" y2="160" stroke="#5A3522" stroke-width="1.5" stroke-dasharray="4 3"/>
@@ -821,7 +825,7 @@
         heroT1: "Thung lũng / khe trũng", heroS1: "Sương muối CAO (T12–T1)",
         heroT2: "Đồi cao / sườn dốc lớn", heroS2: "Hạn hán CAO (T2–T4)",
         igTitle: "Infographic Thiên Tai Trên Địa Hình Cà Phê Mường Ảng",
-        igSubtitle: "Mô phỏng trực quan sương muối tích tụ ở vùng trũng và hạn hán – gió Lào trên đồi cao, sườn dốc lớn; bấm nút để bật/tắt từng lớp thiên tai.",
+        igSubtitle: "Mô phỏng trực quan sương muối tích tụ ở vùng trũng và hạn hán trên đồi cao, sườn dốc lớn; bấm nút để bật/tắt từng lớp thiên tai.",
         btnIgFrost: "❄️ Lớp Sương muối",
         btnIgDrought: "☀️ Lớp Hạn hán",
         igFTitle: "❄️ SƯƠNG MUỐI (T12–T2)",
@@ -829,7 +833,7 @@
         igFSub2: "Rửa sương trước nắng mọc • Hun khói nhẹ",
         igMTitle: "🌿 SƯỜN DỐC VỪA",
         igMSub: "Rủi ro kép • Tủ gốc 10–15 cm",
-        igDTitle: "☀️ HẠN HÁN & GIÓ LÀO (T3–T4)",
+        igDTitle: "☀️ HẠN HÁN (T3–T4)",
         igDSub1: "Đồi cao, dốc lớn • Đất 0–30 cm khô kiệt",
         igDSub2: "Rãnh đồng mức • Tưới lúc nở hoa",
         igSoil: "Tầng đất canh tác & rễ tơ (0–30 cm) • Chừa trống cổ rễ, phủ dày 5–10 cm (cách thân 10–15 cm)",
@@ -845,9 +849,9 @@
         fDoUl: ["Tưới rửa sương <em>trước</em> mặt trời mọc.", "Che cây non, hun khói nhẹ đầu gió (an toàn lửa).", "Đợi qua hết đợt rét mới tỉa cành cháy."],
         fDontH: "✕ Tránh làm",
         fDontUl: ["Tưới rửa sương muộn khi nắng đã lên cao.", "Cắt tỉa vội ngay sau đợt sương đầu tiên.", "Tủ vật liệu sát dính cổ rễ cây."],
-        dTitle: "☀️ Hạn hán & Gió Lào (T2 – T4)",
+        dTitle: "☀️ Hạn hán (T2 – T4)",
         dSub: "Thiếu hụt ẩm ~212 mm • Đất tầng 0–30 cm khô kiệt • Nở hoa – đậu quả",
-        dIntro: "<strong>Giới thiệu nhanh:</strong> Mùa khô (T10–T4) kéo dài và gay gắt vào tháng 2–4, nhất là năm El Niño và khi có gió Lào, làm đất 0–30 cm khô kiệt đúng lúc nở hoa – đậu quả non, gây rụng hoa và giảm năng suất nặng.",
+        dIntro: "<strong>Giới thiệu nhanh:</strong> Mùa khô (T10–T4) kéo dài và gay gắt vào tháng 2–4, nhất là năm El Niño làm đất 0–30 cm khô kiệt đúng lúc nở hoa – đậu quả non, gây rụng hoa và giảm năng suất nặng.",
         dDoH: "✓ Nên làm",
         dDoUl: ["Tủ gốc cách thân 10–15 cm, dày 5–10 cm (chừa cổ rễ).", "Đào rãnh đồng mức giữ nước, chống xói mòn.", "Tưới tập trung lúc nở hoa – đậu quả; bổ sung Kali."],
         dDontH: "✕ Tránh làm",
@@ -856,7 +860,7 @@
         vfB1: "Bề mặt lá ~0°C", vfB2: "<5°C: ngừng quang hợp", vfB3: "Cháy đen lá, chồi non", vfB4: "Chờ hết rét mới tỉa cành",
         vfR1: "TƯỚI RỬA SƯƠNG", vfR2: "TRƯỚC NẮNG MỌC", vfR3: "• Hun khói nhẹ đầu gió", vfR4: "✕ Cấm tưới khi nắng lên",
         vfFoot: "Vùng trũng / khe trũng lặng gió: Sương muối CAO (T12–T1) • Tủ gốc thoáng cổ rễ",
-        vdSun: "Gió Lào & nắng gắt (T2–T4)",
+        vdSun: "nắng gắt (T2–T4)",
         vdM1: "Tủ gốc đúng chuẩn", vdM2: "• Cách thân 10–15 cm", vdM3: "• Dày 5–10 cm", vdM4: "Chừa trống cổ rễ, vỏ", vdM5: "cà phê ủ hoai / cỏ khô",
         vdR1: "Rễ tơ (0–30 cm) khát → Rụng hoa",
         vdFoot1: "Đồi cao, sườn dốc lớn: Hạn hán CAO–RẤT CAO (42% diện tích, thiếu hụt ~212 mm)",
@@ -1263,7 +1267,7 @@
     fontBtn.addEventListener("click", () => {
       const on = document.body.classList.toggle("large-text");
       fontBtn.setAttribute("aria-pressed", String(on));
-      showToast(on ? "Đã bật chữ Lớn" : "Đã về cỡ chữ thường");
+      showToast(on ? "Đã bật chữ lớn" : "Đã về cỡ chữ thường");
     });
 
     applyLanguage("vi");
